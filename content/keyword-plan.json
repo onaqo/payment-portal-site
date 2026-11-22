@@ -225,9 +225,9 @@
       "cluster": "high-risk",
       "intent": "commercial",
       "linkTo": "/industries",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "igaming-payment-processing",
+      "date": "2026-11-22"
     },
     {
       "primaryKeyword": "travel merchant account",
