@@ -177,9 +177,9 @@
       "cluster": "orchestration",
       "intent": "commercial",
       "linkTo": "/payment-orchestration",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "multi-acquirer-strategy",
+      "date": "2026-11-23"
     },
     {
       "primaryKeyword": "payment gateway API integration",
