@@ -297,9 +297,9 @@
       "cluster": "partners",
       "intent": "commercial",
       "linkTo": "/partner-program",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "iso-reseller-program",
+      "date": "2026-11-24"
     },
     {
       "primaryKeyword": "cross-border payments",
