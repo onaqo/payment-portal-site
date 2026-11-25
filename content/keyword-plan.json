@@ -189,9 +189,9 @@
       "cluster": "developers",
       "intent": "informational",
       "linkTo": "/developers",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "payment-gateway-api-integration",
+      "date": "2026-11-25"
     },
     {
       "primaryKeyword": "payment tokenization",

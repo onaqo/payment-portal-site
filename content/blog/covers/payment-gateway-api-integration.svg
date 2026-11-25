@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#0F1729"/>
+<path d="M0 580H1200M0 604H1200" stroke="#6E9BFF" opacity=".12"/>
+<image href="/aq-pay-logo.svg" x="54" y="38" width="208" height="48"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="54" y="146" fill="#6E9BFF" font-size="16" letter-spacing="3">DEVELOPER GUIDES</text>
+<text x="54" y="217" fill="#F4F7FC" font-size="49" font-weight="700">Payment gateway</text>
+<text x="54" y="277" fill="#F4F7FC" font-size="49" font-weight="700">API integration</text>
+<text x="54" y="351" fill="#E6C27A" font-size="28">Where does card</text>
+<text x="54" y="390" fill="#E6C27A" font-size="28">collection happen?</text>
+<text x="54" y="458" fill="#AEB9CC" font-size="19">Choose the boundary.</text>
+<text x="54" y="490" fill="#AEB9CC" font-size="19">Then design the checkout.</text>
+<rect x="610" y="125" width="526" height="377" rx="22" fill="#0F1729" stroke="#6E9BFF" stroke-width="2"/>
+<path d="M610 173H1136" stroke="#6E9BFF" opacity=".5"/>
+<circle cx="634" cy="150" r="5" fill="#6E9BFF"/><circle cx="653" cy="150" r="5" fill="#E6C27A"/><circle cx="672" cy="150" r="5" fill="#3DDC97"/>
+<text x="704" y="155" fill="#AEB9CC" font-size="15">Illustrative checkout architecture</text>
+<text x="634" y="210" fill="#6E9BFF" font-size="13" letter-spacing="1">MERCHANT</text>
+<text x="634" y="259" fill="#F4F7FC" font-size="26" font-weight="600">A640</text>
+<text x="634" y="316" fill="#F4F7FC" font-size="43" font-weight="700">£64</text>
+<text x="634" y="350" fill="#AEB9CC" font-size="14">Order record</text>
+<path d="M793 190V475" stroke="#E6C27A" stroke-width="2" stroke-dasharray="5 7"/>
+<rect x="822" y="194" width="290" height="264" rx="14" fill="#3DDC97" fill-opacity=".06" stroke="#3DDC97"/>
+<text x="840" y="223" fill="#3DDC97" font-size="13" letter-spacing="1">PROVIDER-HOSTED FIELDS</text>
+<text x="840" y="262" fill="#AEB9CC" font-size="14">Card details</text>
+<rect x="840" y="275" width="251" height="44" rx="7" fill="#0F1729" stroke="#3DDC97" stroke-opacity=".5"/>
+<text x="857" y="304" fill="#F4F7FC" font-size="23" letter-spacing="3">••••  ••••  ••••</text>
+<rect x="840" y="335" width="118" height="40" rx="6" fill="#0F1729" stroke="#3DDC97" stroke-opacity=".5"/><rect x="974" y="335" width="117" height="40" rx="6" fill="#0F1729" stroke="#3DDC97" stroke-opacity=".5"/>
+<text x="859" y="361" fill="#AEB9CC" font-size="14">MM / YY</text><text x="1000" y="361" fill="#AEB9CC" font-size="14">•••</text>
+<rect x="840" y="395" width="251" height="42" rx="7" fill="#3DDC97"/><text x="919" y="423" fill="#0F1729" font-size="18" font-weight="700">Pay £64</text>
+<path d="M720 406H813M803 399L813 406L803 413" fill="none" stroke="#E6C27A" stroke-width="3"/>
+<text x="641" y="443" fill="#E6C27A" font-size="13">Order reference</text>
+<text x="696" y="541" fill="#AEB9CC" font-size="16">Separate ownership. One customer journey.</text>
+</g></svg>
