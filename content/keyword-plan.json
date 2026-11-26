@@ -321,9 +321,9 @@
       "cluster": "merchant-services",
       "intent": "informational",
       "linkTo": "/merchant-services",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "upi-payments-for-businesses",
+      "date": "2026-11-26"
     },
     {
       "primaryKeyword": "payment orchestration platform comparison",
