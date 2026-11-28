@@ -201,9 +201,9 @@
       "cluster": "risk",
       "intent": "informational",
       "linkTo": "/developers",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "payment-tokenization",
+      "date": "2026-11-28"
     },
     {
       "primaryKeyword": "subscription billing chargebacks",
