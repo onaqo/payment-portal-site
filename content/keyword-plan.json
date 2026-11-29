@@ -345,9 +345,9 @@
       "cluster": "high-risk",
       "intent": "informational",
       "linkTo": "/high-risk-processing",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "match-list",
+      "date": "2026-11-29"
     },
     {
       "primaryKeyword": "rolling reserve",

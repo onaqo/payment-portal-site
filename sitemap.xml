@@ -14,11 +14,12 @@
 <url><loc>https://www.aqpay.services/book-a-demo</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/apply</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/apply-white-label</loc><priority>0.8</priority></url>
-<url><loc>https://www.aqpay.services/blog</loc><lastmod>2026-11-28</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.aqpay.services/blog</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/compliance</loc><lastmod>2026-11-17</lastmod><priority>0.5</priority></url>
-<url><loc>https://www.aqpay.services/blog/category/explainers</loc><lastmod>2026-11-28</lastmod><priority>0.5</priority></url>
+<url><loc>https://www.aqpay.services/blog/category/explainers</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/guides</loc><lastmod>2026-11-25</lastmod><priority>0.5</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/industry</loc><lastmod>2026-11-22</lastmod><priority>0.5</priority></url>
+<url><loc>https://www.aqpay.services/blog/match-list</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/match-list.jpg?v=cb7809f3</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/payment-tokenization</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/payment-tokenization.jpg?v=5d8e8335</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/upi-payments-for-businesses</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/upi-payments-for-businesses.jpg?v=7fe4d57e</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/payment-gateway-api-integration</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/payment-gateway-api-integration.jpg?v=b0ce28b2</image:loc></image:image></url>
