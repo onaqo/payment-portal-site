@@ -213,9 +213,9 @@
       "cluster": "merchant-services",
       "intent": "informational",
       "linkTo": "/merchant-services",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "subscription-billing-chargebacks",
+      "date": "2026-11-30"
     },
     {
       "primaryKeyword": "igaming payment processing",
