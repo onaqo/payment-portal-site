@@ -14,11 +14,12 @@
 <url><loc>https://www.aqpay.services/book-a-demo</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/apply</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/apply-white-label</loc><priority>0.8</priority></url>
-<url><loc>https://www.aqpay.services/blog</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.aqpay.services/blog</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/compliance</loc><lastmod>2026-11-17</lastmod><priority>0.5</priority></url>
-<url><loc>https://www.aqpay.services/blog/category/explainers</loc><lastmod>2026-11-29</lastmod><priority>0.5</priority></url>
+<url><loc>https://www.aqpay.services/blog/category/explainers</loc><lastmod>2026-12-01</lastmod><priority>0.5</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/guides</loc><lastmod>2026-11-30</lastmod><priority>0.5</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/industry</loc><lastmod>2026-11-22</lastmod><priority>0.5</priority></url>
+<url><loc>https://www.aqpay.services/blog/open-banking-payments-uk</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/open-banking-payments-uk.jpg?v=39efcef9</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/subscription-billing-chargebacks</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/subscription-billing-chargebacks.jpg?v=19011f60</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/match-list</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/match-list.jpg?v=cb7809f3</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/payment-tokenization</loc><lastmod>2026-11-28</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/payment-tokenization.jpg?v=5d8e8335</image:loc></image:image></url>

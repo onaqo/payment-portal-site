@@ -369,9 +369,9 @@
       "cluster": "merchant-services",
       "intent": "informational",
       "linkTo": "/merchant-services",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "open-banking-payments-uk",
+      "date": "2026-12-01"
     },
     {
       "primaryKeyword": "SEPA instant payments",
