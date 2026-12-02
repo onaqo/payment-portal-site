@@ -237,9 +237,9 @@
       "cluster": "high-risk",
       "intent": "commercial",
       "linkTo": "/industries",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "travel-merchant-account",
+      "date": "2026-12-02"
     },
     {
       "primaryKeyword": "marketplace payments split payouts",
