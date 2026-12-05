@@ -381,9 +381,9 @@
       "cluster": "merchant-services",
       "intent": "informational",
       "linkTo": "/merchant-services",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "sepa-instant-payments",
+      "date": "2026-12-05"
     },
     {
       "primaryKeyword": "payment gateway for SaaS platforms",
