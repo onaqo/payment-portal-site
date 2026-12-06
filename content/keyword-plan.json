@@ -249,9 +249,9 @@
       "cluster": "white-label",
       "intent": "informational",
       "linkTo": "/industries",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "marketplace-payments-split-payouts",
+      "date": "2026-12-06"
     },
     {
       "primaryKeyword": "payment reconciliation",
