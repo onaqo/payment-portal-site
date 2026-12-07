@@ -3,7 +3,7 @@
   "topics": [
     {
       "primaryKeyword": "payment orchestration",
-      "workingTitle": "What is payment orchestration — and when do you need it?",
+      "workingTitle": "What is payment orchestration \u2014 and when do you need it?",
       "market": "Global",
       "category": "Guides",
       "cluster": "orchestration",
@@ -405,9 +405,9 @@
       "cluster": "high-risk",
       "intent": "commercial",
       "linkTo": "/high-risk-processing",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "nutraceutical-merchant-account",
+      "date": "2026-12-07"
     },
     {
       "primaryKeyword": "fraud prevention card testing",
