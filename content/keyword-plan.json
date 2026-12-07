@@ -407,7 +407,8 @@
       "linkTo": "/high-risk-processing",
       "status": "published",
       "slug": "nutraceutical-merchant-account",
-      "date": "2026-12-07"
+      "date": "2026-12-07",
+      "editorialTrack": "payments"
     },
     {
       "primaryKeyword": "fraud prevention card testing",
@@ -576,6 +577,19 @@
       "status": "todo",
       "slug": null,
       "date": null
+    },
+    {
+      "primaryKeyword": "white-label payment gateway demo",
+      "workingTitle": "White-label payment gateway demo: 7 tests before you buy",
+      "market": "Global",
+      "category": "Guides",
+      "cluster": "white-label",
+      "intent": "commercial",
+      "linkTo": "/white-label-gateway",
+      "editorialTrack": "white-label",
+      "status": "published",
+      "slug": "white-label-payment-gateway-demo",
+      "date": "2026-12-07"
     }
   ]
 }
