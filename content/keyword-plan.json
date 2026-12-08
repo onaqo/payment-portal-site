@@ -387,15 +387,16 @@
     },
     {
       "primaryKeyword": "payment gateway for SaaS platforms",
-      "workingTitle": "Embedded payments for SaaS: revenue, risk and build-vs-partner",
+      "workingTitle": "Payment gateway for SaaS platforms: separate billing from payments",
       "market": "Global",
       "category": "Industry",
       "cluster": "white-label",
       "intent": "commercial",
       "linkTo": "/white-label-gateway",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "payment-gateway-for-saas-platforms",
+      "date": "2026-12-08",
+      "editorialTrack": "white-label"
     },
     {
       "primaryKeyword": "nutraceutical merchant account",
@@ -424,15 +425,16 @@
     },
     {
       "primaryKeyword": "payment gateway Singapore",
-      "workingTitle": "Accepting payments in Southeast Asia: Singapore, Malaysia and beyond",
+      "workingTitle": "Payment gateway Singapore: compare PayNow and card operations",
       "market": "India & Asia",
       "category": "Guides",
       "cluster": "merchant-services",
       "intent": "commercial",
       "linkTo": "/merchant-services",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "payment-gateway-singapore",
+      "date": "2026-12-08",
+      "editorialTrack": "payments"
     },
     {
       "primaryKeyword": "interchange fees explained",
@@ -468,7 +470,8 @@
       "linkTo": "/white-label-gateway",
       "status": "todo",
       "slug": null,
-      "date": null
+      "date": null,
+      "editorialTrack": "white-label"
     },
     {
       "primaryKeyword": "Visa acquirer monitoring program",
