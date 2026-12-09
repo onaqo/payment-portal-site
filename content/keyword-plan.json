@@ -633,6 +633,20 @@
       "status": "todo",
       "slug": null,
       "date": null
+    },
+    {
+      "primaryKeyword": "white-label payment gateway providers",
+      "workingTitle": "10 white-label payment gateway providers: India and global guide",
+      "market": "Global",
+      "category": "Guides",
+      "cluster": "white-label",
+      "intent": "commercial",
+      "linkTo": "/white-label-gateway",
+      "editorialTrack": "white-label",
+      "status": "published",
+      "slug": "white-label-payment-gateway-providers",
+      "date": "2026-12-09",
+      "publicationReason": "Additional article explicitly requested by user on 2026-12-09; authorised named-provider comparison with direct primary citations."
     }
   ]
 }
