@@ -255,15 +255,16 @@
     },
     {
       "primaryKeyword": "payment reconciliation",
-      "workingTitle": "Payment reconciliation: matching PSP statements to orders at scale",
+      "workingTitle": "Payment reconciliation: build an exception queue you can close",
       "market": "Global",
       "category": "Guides",
       "cluster": "operations",
       "intent": "informational",
       "linkTo": "/white-label-gateway",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "payment-reconciliation",
+      "date": "2026-12-09",
+      "editorialTrack": "payments"
     },
     {
       "primaryKeyword": "approval rate optimization",
@@ -462,15 +463,15 @@
     },
     {
       "primaryKeyword": "white label payment platform for banks",
-      "workingTitle": "White-label payment platforms for banks and EMIs",
+      "workingTitle": "White label payment platform for banks: plan controlled releases",
       "market": "UK & Europe",
       "category": "Industry",
       "cluster": "white-label",
       "intent": "commercial",
       "linkTo": "/white-label-gateway",
-      "status": "todo",
-      "slug": null,
-      "date": null,
+      "status": "published",
+      "slug": "white-label-payment-platform-banks",
+      "date": "2026-12-09",
       "editorialTrack": "white-label"
     },
     {
@@ -593,6 +594,45 @@
       "status": "published",
       "slug": "white-label-payment-gateway-demo",
       "date": "2026-12-07"
+    },
+    {
+      "primaryKeyword": "white-label payment gateway migration",
+      "workingTitle": "White-label gateway migration: preserve open refunds and disputes",
+      "market": "Global",
+      "category": "Guides",
+      "cluster": "white-label",
+      "intent": "commercial",
+      "linkTo": "/white-label-gateway",
+      "editorialTrack": "white-label",
+      "status": "todo",
+      "slug": null,
+      "date": null
+    },
+    {
+      "primaryKeyword": "white-label payment gateway pricing",
+      "workingTitle": "White-label gateway pricing: compare licence scope and operating costs",
+      "market": "Global",
+      "category": "Guides",
+      "cluster": "white-label",
+      "intent": "commercial",
+      "linkTo": "/white-label-gateway",
+      "editorialTrack": "white-label",
+      "status": "todo",
+      "slug": null,
+      "date": null
+    },
+    {
+      "primaryKeyword": "white-label merchant portal branding",
+      "workingTitle": "White-label merchant portal branding: domains, email and support ownership",
+      "market": "Global",
+      "category": "Guides",
+      "cluster": "white-label",
+      "intent": "commercial",
+      "linkTo": "/white-label-gateway",
+      "editorialTrack": "white-label",
+      "status": "todo",
+      "slug": null,
+      "date": null
     }
   ]
 }
