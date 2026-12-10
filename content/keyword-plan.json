@@ -488,15 +488,16 @@
     },
     {
       "primaryKeyword": "payment aggregator licence India",
-      "workingTitle": "Payment aggregator licence in India: process, capital and timelines",
+      "workingTitle": "Payment aggregator licence India: prepare an application evidence map",
       "market": "India & Asia",
       "category": "Compliance",
       "cluster": "regulation",
       "intent": "informational",
       "linkTo": "/merchant-services",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "payment-aggregator-licence-india",
+      "date": "2026-12-10",
+      "editorialTrack": "payments"
     },
     {
       "primaryKeyword": "merchant onboarding KYB",
@@ -597,16 +598,16 @@
     },
     {
       "primaryKeyword": "white-label payment gateway migration",
-      "workingTitle": "White-label gateway migration: preserve open refunds and disputes",
+      "workingTitle": "White-label payment gateway migration: keep old payments serviceable",
       "market": "Global",
       "category": "Guides",
       "cluster": "white-label",
       "intent": "commercial",
       "linkTo": "/white-label-gateway",
       "editorialTrack": "white-label",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "white-label-payment-gateway-migration",
+      "date": "2026-12-10"
     },
     {
       "primaryKeyword": "white-label payment gateway pricing",
