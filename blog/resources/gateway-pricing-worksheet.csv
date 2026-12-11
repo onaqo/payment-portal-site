@@ -1,0 +1,5 @@
+Scenario,Fictional quote,Platform fee GBP,Billable event,Billable count,Unit rate GBP,Usage minimum GBP,Calculated usage GBP,Monthly technology cost GBP,Exclusions
+Expected,A,900,authorisation attempt,100000,0.02,0,2000,2900,Setup; tax; acquiring; processing; other costs
+Expected,B,1200,successful payment,80000,0.015,1500,1500,2700,Setup; tax; acquiring; processing; other costs
+Low,A,900,authorisation attempt,20000,0.02,0,400,1300,Setup; tax; acquiring; processing; other costs
+Low,B,1200,successful payment,16000,0.015,1500,1500,2700,Setup; tax; acquiring; processing; other costs

@@ -14,11 +14,13 @@
 <url><loc>https://www.aqpay.services/book-a-demo</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/apply</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/apply-white-label</loc><priority>0.8</priority></url>
-<url><loc>https://www.aqpay.services/blog</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
+<url><loc>https://www.aqpay.services/blog</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/compliance</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/explainers</loc><lastmod>2026-12-05</lastmod><priority>0.5</priority></url>
-<url><loc>https://www.aqpay.services/blog/category/guides</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+<url><loc>https://www.aqpay.services/blog/category/guides</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
 <url><loc>https://www.aqpay.services/blog/category/industry</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+<url><loc>https://www.aqpay.services/blog/approval-rate-optimization</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/approval-rate-optimization.jpg?v=d2bf55db</image:loc></image:image></url>
+<url><loc>https://www.aqpay.services/blog/white-label-payment-gateway-pricing</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/white-label-payment-gateway-pricing.jpg?v=8d659486</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/payment-aggregator-licence-india</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/payment-aggregator-licence-india.jpg?v=6c8b836c</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/white-label-payment-gateway-migration</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/white-label-payment-gateway-migration.jpg?v=c6df0a92</image:loc></image:image></url>
 <url><loc>https://www.aqpay.services/blog/white-label-payment-gateway-providers</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority><image:image><image:loc>https://www.aqpay.services/blog/covers/white-label-payment-gateway-providers.jpg?v=dc0a242e</image:loc></image:image></url>

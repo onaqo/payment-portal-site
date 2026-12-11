@@ -268,15 +268,16 @@
     },
     {
       "primaryKeyword": "approval rate optimization",
-      "workingTitle": "How to improve card approval rates: 10 levers that actually work",
+      "workingTitle": "Approval rate optimization: check the traffic mix before changing routes",
       "market": "Global",
       "category": "Guides",
       "cluster": "orchestration",
       "intent": "informational",
       "linkTo": "/payment-orchestration",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "approval-rate-optimization",
+      "date": "2026-12-11",
+      "editorialTrack": "payments"
     },
     {
       "primaryKeyword": "PCI DSS 4.0 compliance",
@@ -611,16 +612,16 @@
     },
     {
       "primaryKeyword": "white-label payment gateway pricing",
-      "workingTitle": "White-label gateway pricing: compare licence scope and operating costs",
+      "workingTitle": "White-label payment gateway pricing: compare billable units and minimums",
       "market": "Global",
       "category": "Guides",
       "cluster": "white-label",
       "intent": "commercial",
       "linkTo": "/white-label-gateway",
       "editorialTrack": "white-label",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "white-label-payment-gateway-pricing",
+      "date": "2026-12-11"
     },
     {
       "primaryKeyword": "white-label merchant portal branding",

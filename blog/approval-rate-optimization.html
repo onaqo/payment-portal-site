@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Approval rate optimization: compare like with like | AQ Pay</title>
+<meta name="description" content="Improve approval rate optimization with a worked traffic-mix example, clear metric definitions and a practical checklist for comparing payment cohorts.">
+<link rel="canonical" href="https://www.aqpay.services/blog/approval-rate-optimization">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#060A14">
+<meta property="og:site_name" content="AQ Pay">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Approval rate optimization: compare like with like | AQ Pay">
+<meta property="og:description" content="Improve approval rate optimization with a worked traffic-mix example, clear metric definitions and a practical checklist for comparing payment cohorts.">
+<meta property="og:url" content="https://www.aqpay.services/blog/approval-rate-optimization">
+<meta property="og:image" content="https://www.aqpay.services/blog/covers/approval-rate-optimization.jpg?v=d2bf55db">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Approval rate optimization: compare like with like | AQ Pay">
+<meta name="twitter:description" content="Improve approval rate optimization with a worked traffic-mix example, clear metric definitions and a practical checklist for comparing payment cohorts.">
+<meta name="twitter:image" content="https://www.aqpay.services/blog/covers/approval-rate-optimization.jpg?v=d2bf55db">
+<meta property="article:published_time" content="2026-12-11T00:00:00Z">
+<meta property="article:modified_time" content="2026-12-11T00:00:00Z">
+<meta property="article:section" content="Guides">
+<meta property="article:tag" content="payment approval rate">
+<meta property="article:tag" content="authorisation rate analysis">
+<meta property="article:tag" content="payment cohort analysis">
+<meta property="article:tag" content="first attempt approval">
+<meta property="article:tag" content="payment traffic mix">
+<link rel="icon" href="/aq-mark.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="AQ Pay Blog" href="https://www.aqpay.services/blog/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/blog/blog.css?v=78e8ed2d">
+<link rel="stylesheet" href="/fx.css?v=28e8a3e9">
+<link rel="stylesheet" href="/site.css?v=82339017">
+<style>.shared-nav{position:sticky;top:0;z-index:60;min-height:72px}.shared-nav x-dc{display:none}.shared-nav:has(#dc-root header) .nav-fallback{display:none}@media(max-width:959px){.nav-fallback nav{display:none!important}}</style>
+<script defer src="/support.js?v=a05343a5"></script>
+<script src="/fx.js?v=a26fa99b" data-fx defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Approval rate optimization: check the traffic mix before changing routes","description":"Improve approval rate optimization with a worked traffic-mix example, clear metric definitions and a practical checklist for comparing payment cohorts.","image":["https://www.aqpay.services/blog/covers/approval-rate-optimization.jpg?v=d2bf55db"],"datePublished":"2026-12-11","dateModified":"2026-12-11","author":{"@type":"Organization","name":"AQ Pay Payments Team","url":"https://www.aqpay.services/about"},"publisher":{"@type":"Organization","@id":"https://www.aqpay.services/#organization","name":"AQ Pay","url":"https://www.aqpay.services","logo":{"@type":"ImageObject","url":"https://www.aqpay.services/aq-mark.svg"},"email":"hello@aqpay.services"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.aqpay.services/blog/approval-rate-optimization"},"articleSection":"Guides","keywords":"approval rate optimization, payment approval rate, authorisation rate analysis, payment cohort analysis, first attempt approval, payment traffic mix","wordCount":1188,"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.aqpay.services/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.aqpay.services/blog"},{"@type":"ListItem","position":3,"name":"Guides","item":"https://www.aqpay.services/blog/category/guides"},{"@type":"ListItem","position":4,"name":"Approval rate optimization: check the traffic mix before changing routes","item":"https://www.aqpay.services/blog/approval-rate-optimization"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is approval rate optimization?","acceptedAnswer":{"@type":"Answer","text":"It is the work of understanding and improving legitimate payment approvals using reliable measurements and appropriate operational changes. Start by defining which attempts or orders are counted and which outcome qualifies as approved."}},{"@type":"Question","name":"Why can the total approval rate fall when each segment is unchanged?","acceptedAnswer":{"@type":"Answer","text":"The overall rate is weighted by the number of records in each segment. If a larger share of traffic moves into a lower-approval group, the aggregate can fall without either group becoming worse."}},{"@type":"Question","name":"Should retries be included in approval reporting?","acceptedAnswer":{"@type":"Answer","text":"Show them explicitly rather than mixing them invisibly into a metric. Report first-attempt performance and later outcomes for a defined order population, with a stated observation window."}},{"@type":"Question","name":"Can a higher authorisation rate prove higher settled revenue?","acceptedAnswer":{"@type":"Answer","text":"No. Authorisation, capture, settlement and later losses are different observations. Check the relevant downstream outcomes before claiming a commercial improvement."}}]}</script>
+</head>
+<body><div class="shared-nav"><div class="nav-fallback"><header data-dc-tpl="5" style="position: sticky; top: 0px; z-index: 60; font-family: Geist, system-ui, sans-serif; color: rgb(244, 247, 252);" class="fx-nav">
+  <div data-dc-tpl="6" style="backdrop-filter: blur(20px); background: rgba(6, 10, 20, 0.76); border-bottom: 1px solid rgba(255, 255, 255, 0.07);">
+    <div data-dc-tpl="7" style="max-width: 1360px; margin: 0px auto; padding: 0px 24px; height: 72px; display: flex; align-items: center; gap: 28px;">
+      <a data-dc-tpl="8" href="/" aria-label="AQ Pay home" style="display: flex; align-items: center; gap: 12px; color: rgb(244, 247, 252); flex-shrink: 0; text-decoration: none;">
+        <img src="/aq-pay-logo.svg" alt="" width="164" height="44" style="display:block;flex:none;width:164px;height:44px">
+      </a>
+      <nav data-dc-tpl="11" aria-label="Main" style="display: flex; flex: 1 1 0%; justify-content: center; gap: 2px;">
+
+          <button data-dc-tpl="13" class="tpp-navbtn scp2" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Solutions</span><span data-dc-tpl="14" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+
+          <button data-dc-tpl="13" class="tpp-navbtn scp2" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Platform</span><span data-dc-tpl="14" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+
+          <button data-dc-tpl="13" class="tpp-navbtn scp2" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Industries</span><span data-dc-tpl="14" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+
+          <button data-dc-tpl="13" class="tpp-navbtn scp2" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Developers</span><span data-dc-tpl="14" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+
+          <button data-dc-tpl="13" class="tpp-navbtn scp2" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Resources</span><span data-dc-tpl="14" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+
+          <button data-dc-tpl="13" class="tpp-navbtn scp2" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Company</span><span data-dc-tpl="14" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+
+      </nav>
+      <div data-dc-tpl="15" style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
+        <a data-dc-tpl="16" class="tpp-login scp2" href="https://portal.aqpay.services/" target="_blank" rel="noopener" style="display: flex; color: rgb(174, 185, 204); font-weight: 600; font-size: 15px; padding: 10px 14px; text-decoration: none;">Login</a>
+        <a data-dc-tpl="17" class="tpp-signup" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener" style="display: flex;">Sign up<span data-dc-tpl="18" class="tpp-su-arr" aria-hidden="true">→</span></a>
+        <button data-dc-tpl="19" aria-label="Open menu" aria-expanded="false" style="display: none; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: rgb(244, 247, 252); width: 44px; height: 44px; border-radius: 12px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer;">
+          <span data-dc-tpl="20" style="width: 18px; height: 2px; background: currentcolor; display: block;"></span><span data-dc-tpl="21" style="width: 18px; height: 2px; background: currentcolor; display: block;"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  </header></div><x-dc>
+<helmet>
+<link rel="icon" href="/aq-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@media (max-width:1200px){.tpp-navbtn{padding:10px 9px!important;font-size:14.5px!important}.tpp-login{padding:9px 12px!important}}
+@property --tppa{syntax:"<angle>";inherits:false;initial-value:0deg}
+.tpp-login{position:relative;overflow:hidden;align-items:center;gap:8px;padding:9px 16px 9px 18px!important;border-radius:999px;border:1.5px solid transparent;background:linear-gradient(#0C1424,#0C1424) padding-box,conic-gradient(from var(--tppa),rgba(244,247,252,.18),#6E9BFF,#3DDC97,rgba(244,247,252,.18),rgba(244,247,252,.18)) border-box;color:#F4F7FC!important;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 24px -12px rgba(110,155,255,.6);animation:tppSpin 5s linear infinite;transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .4s}
+.tpp-login::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .7s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.tpp-login::after{content:"\2197";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(244,247,252,.12);font-size:12px;transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s}
+.tpp-login:hover{transform:translateY(-2px) scale(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 4px rgba(110,155,255,.14),0 18px 40px -12px rgba(110,155,255,.85)}
+.tpp-login:hover::before{left:130%}
+.tpp-login:hover::after{transform:translate(2px,-2px);background:#6E9BFF;color:#060A14}
+.tpp-login:active{transform:scale(.97)}
+@keyframes tppSpin{to{--tppa:360deg}}
+.tpp-signup{margin-left:8px;position:relative;overflow:hidden;align-items:center;gap:10px;padding:10px 12px 10px 20px;border-radius:999px;font-weight:700;font-size:15px;color:#060A14!important;text-decoration:none;background:linear-gradient(110deg,#6E9BFF,#3DDC97,#6E9BFF);background-size:220% 100%;animation:tppGrow 2.6s cubic-bezier(.45,0,.2,1) infinite,tppFlow 6s linear infinite;transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.tpp-signup::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:tppShine 3.2s ease-in-out infinite;pointer-events:none}
+.tpp-signup:hover{animation-play-state:paused,running;transform:scale(1.1);box-shadow:0 0 0 6px rgba(110,155,255,.22),0 26px 60px -10px rgba(61,220,151,.9)}
+.tpp-signup:active{transform:scale(.97)}
+.tpp-su-arr{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#060A14;color:#F4F7FC;font-size:13px;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.tpp-signup:hover .tpp-su-arr{transform:translateX(3px)}
+@keyframes tppGrow{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(110,155,255,.6),0 10px 28px -10px rgba(110,155,255,.7)}50%{transform:scale(1.06);box-shadow:0 0 0 12px rgba(110,155,255,0),0 22px 50px -10px rgba(61,220,151,.8)}}
+@keyframes tppFlow{to{background-position:-220% 0}}
+@keyframes tppShine{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.tpp-signup,.tpp-signup::before,.tpp-login{animation:none}}
+.tpp-mlink{transition:background .2s}.tpp-mlink:active{background:rgba(255,255,255,.06)}
+@keyframes tppFade{from{opacity:0}to{opacity:1}}
+@keyframes tppPanel{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+</style>
+</helmet>
+<header style="position:sticky;top:0;z-index:60;font-family:'Geist',system-ui,sans-serif;color:#F4F7FC" onMouseLeave="{{ closeMenu }}">
+  <div style="backdrop-filter:blur(20px);background:rgba(6,10,20,.76);border-bottom:1px solid rgba(255,255,255,.07)">
+    <div style="max-width:1360px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;gap:28px">
+      <a href="{{ homeHref }}" aria-label="AQ Pay home" style="display:flex;align-items:center;gap:12px;color:#F4F7FC;flex-shrink:0;text-decoration:none">
+        <img src="/aq-pay-logo.svg" alt="" width="164" height="44" style="display:block;flex:none;width:164px;height:44px">
+      </a>
+      <nav aria-label="Main" style="display:{{ desktopDisplay }};flex:1;justify-content:center;gap:2px">
+        <sc-for list="{{ navs }}" as="n" hint-placeholder-count="6">
+          <button class="tpp-navbtn" onMouseEnter="{{ n.open }}" onClick="{{ n.toggle }}" onFocus="{{ n.open }}" aria-expanded="{{ n.isOpen }}" style="background:{{ n.bg }};border:0;color:{{ n.color }};padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px;transition:color .2s,background .2s;cursor:pointer;font-family:inherit" style-hover="color:#F4F7FC">{{ n.label }}<span style="width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);display:inline-block;opacity:.7"></span></button>
+        </sc-for>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
+        <a class="tpp-login" href="{{ loginHref }}" target="_blank" rel="noopener" style="display:{{ desktopDisplay }};color:#AEB9CC;font-weight:600;font-size:15px;padding:10px 14px;text-decoration:none" style-hover="color:#F4F7FC">Login</a>
+        <a class="tpp-signup" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener" style="display:{{ desktopDisplay }}">Sign up<span class="tpp-su-arr" aria-hidden="true">→</span></a>
+        <button onClick="{{ toggleMobile }}" aria-label="Open menu" aria-expanded="{{ mobileOpen }}" style="display:{{ mobileDisplay }};background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#F4F7FC;width:44px;height:44px;border-radius:12px;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer">
+          <span style="width:18px;height:2px;background:currentColor;display:block"></span><span style="width:18px;height:2px;background:currentColor;display:block"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;left:0;right:0;top:72px;background:rgba(15,23,41,.97);backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 40px 80px rgba(0,0,0,.5);animation:tppPanel .28s cubic-bezier(.2,.8,.2,1) both">
+      <div style="max-width:1360px;margin:0 auto;padding:36px 24px 40px;display:grid;grid-template-columns:300px 1fr;gap:40px">
+        <div style="border-right:1px solid rgba(255,255,255,.08);padding-right:40px">
+          <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#6E9BFF">{{ activeMenu.label }}</div>
+          <div style="font-family:'Geist',system-ui,sans-serif;font-weight:700;font-size:26px;line-height:1.15;letter-spacing:-.02em;margin:12px 0 10px">{{ activeMenu.tagline }}</div>
+          <p style="color:#AEB9CC;line-height:1.55;margin:0 0 22px;font-size:15px">{{ activeMenu.blurb }}</p>
+          <a href="{{ activeMenu.ctaHref }}" style="display:inline-flex;align-items:center;gap:8px;color:#3DDC97;font-weight:700;font-size:15px;text-decoration:none">{{ activeMenu.cta }} <span aria-hidden="true">→</span></a>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:6px 24px">
+          <sc-for list="{{ activeMenu.items }}" as="it" hint-placeholder-count="6">
+            <a href="{{ it.href }}" onClick="{{ closeMenu }}" style="display:flex;gap:14px;padding:12px;border-radius:14px;color:#F4F7FC;transition:background .2s;text-decoration:none;background:{{ it.bg }}" style-hover="background:rgba(255,255,255,.05);color:#F4F7FC">
+              <span style="width:38px;height:38px;border-radius:11px;background:rgba(110,155,255,.08);border:1px solid rgba(110,155,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ it.icon }}</span>
+              <span><span style="display:block;font-weight:700;font-size:15px;margin-bottom:3px">{{ it.t }}</span><span style="display:block;color:#AEB9CC;font-size:13.5px;line-height:1.45">{{ it.d }}</span></span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</header>
+<sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
+  <div role="dialog" aria-label="Menu" style="position:fixed;inset:0;z-index:90;background:#0F1729;overflow:auto;animation:tppFade .2s ease both;font-family:'Geist',system-ui,sans-serif;color:#F4F7FC">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;height:72px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <a href="/" aria-label="AQ Pay home"><img src="/aq-pay-logo.svg" alt="" width="164" height="44" style="display:block;flex:none;width:164px;height:44px"></a>
+      <button onClick="{{ toggleMobile }}" aria-label="Close menu" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#F4F7FC;width:44px;height:44px;border-radius:12px;font-size:20px;cursor:pointer">×</button>
+    </div>
+    <div style="padding:12px 24px 40px;display:flex;flex-direction:column;gap:4px">
+      <sc-for list="{{ navs }}" as="n" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid rgba(255,255,255,.07)">
+          <button onClick="{{ n.toggleMobile }}" aria-expanded="{{ n.mobileOpen }}" style="width:100%;background:none;border:0;color:#F4F7FC;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:19px;min-height:44px;cursor:pointer">{{ n.label }}<span style="color:#6E9BFF;font-size:22px;line-height:1">{{ n.mobileSign }}</span></button>
+          <sc-if value="{{ n.mobileOpen }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:14px">
+              <sc-for list="{{ n.items }}" as="it" hint-placeholder-count="4">
+                <a class="tpp-mlink" href="{{ it.href }}" onClick="{{ toggleMobile }}" style="display:flex;gap:12px;align-items:center;color:#F4F7FC;padding:10px 6px;min-height:48px;border-radius:12px;text-decoration:none"><span style="width:32px;height:32px;border-radius:9px;background:rgba(110,155,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ it.icon }}</span><span style="font-weight:600;font-size:15px">{{ it.t }}</span></a>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <a class="tpp-mlink" href="/blog" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#F4F7FC;font-weight:600;font-size:19px;text-decoration:none">Blog<span style="color:#6E9BFF;font-size:18px">→</span></a>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+        <a class="tpp-signup" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener" style="display:flex;justify-content:center;padding:15px">Sign up<span class="tpp-su-arr" aria-hidden="true">→</span></a>
+        <a href="/book-a-demo" style="border:1px solid rgba(255,255,255,.18);color:#F4F7FC;font-weight:600;text-align:center;padding:15px;border-radius:999px;text-decoration:none">Book a Demo</a>
+        <a href="{{ loginHref }}" target="_blank" rel="noopener" style="border:1px solid rgba(255,255,255,.18);color:#F4F7FC;font-weight:600;text-align:center;padding:15px;border-radius:999px;text-decoration:none">Login</a>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc><script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;72px&quot;},&quot;current&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;'' | 'solutions' | 'platform' | 'industries' | 'developers' | 'resources' | 'company'&quot;,&quot;options&quot;:[&quot;&quot;,&quot;solutions&quot;,&quot;platform&quot;,&quot;industries&quot;,&quot;developers&quot;,&quot;resources&quot;,&quot;company&quot;]},&quot;page&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { menu: null, mobileOpen: false, mobileGroup: null, isMobile: typeof window !== 'undefined' && window.matchMedia('(max-width: 959px)').matches };
+  componentDidUpdate() { if (this._mo !== this.state.mobileOpen) { this._mo = this.state.mobileOpen; document.documentElement.style.overflow = this.state.mobileOpen ? 'hidden' : ''; } }
+  componentDidMount() {
+    if (!window.__fx && !document.querySelector('script[data-fx]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'fx.css?v=28e8a3e9'; document.head.appendChild(l); const s = document.createElement('script'); s.src = 'fx.js?v=a26fa99b'; s.dataset.fx = '1'; document.head.appendChild(s); }
+    this.mq = window.matchMedia('(max-width: 959px)'); this.onResize = () => this.setState({ isMobile: this.mq.matches }); this.onResize(); window.addEventListener('resize', this.onResize);
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ menu: null, mobileOpen: false }); }; window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); window.removeEventListener('keydown', this.onKey); }
+  icon(kind, color = '#6E9BFF') {
+    const h = React.createElement, S = { width: 18, height: 18, viewBox: '0 0 18 18', fill: 'none', stroke: color, strokeWidth: 1.6, strokeLinecap: 'round' };
+    const map = {
+      ring: [h('circle', { cx: 9, cy: 9, r: 6.5 }), h('circle', { cx: 9, cy: 9, r: 2, fill: color, stroke: 'none' })],
+      route: [h('circle', { cx: 3.5, cy: 9, r: 2 }), h('circle', { cx: 14.5, cy: 4, r: 2 }), h('circle', { cx: 14.5, cy: 14, r: 2 }), h('path', { d: 'M5.5 9 L12.5 4.5 M5.5 9 L12.5 13.5' })],
+      layers: [h('path', { d: 'M3 5h12M3 9h12M3 13h12' })],
+      grid: [h('rect', { x: 3, y: 3, width: 5, height: 5, rx: 1.2 }), h('rect', { x: 10, y: 3, width: 5, height: 5, rx: 1.2 }), h('rect', { x: 3, y: 10, width: 5, height: 5, rx: 1.2 }), h('rect', { x: 10, y: 10, width: 5, height: 5, rx: 1.2 })],
+      diamond: [h('rect', { x: 4.5, y: 4.5, width: 9, height: 9, rx: 1.5, transform: 'rotate(45 9 9)' })],
+      node: [h('circle', { cx: 9, cy: 9, r: 3 }), h('path', { d: 'M9 2v3M9 13v3M2 9h3M13 9h3' })],
+      bars: [h('path', { d: 'M4 14V9M9 14V4M14 14V7' })],
+      doc: [h('rect', { x: 4, y: 2.5, width: 10, height: 13, rx: 1.5 }), h('path', { d: 'M7 7h4M7 10h4' })],
+      code: [h('path', { d: 'M6 5L2.5 9 6 13M12 5l3.5 4-3.5 4' })],
+      portal: [h('rect', { x: 2.5, y: 2.5, width: 13, height: 13, rx: 3.5 }), h('circle', { cx: 9, cy: 9, r: 3 })],
+      arrows: [h('path', { d: 'M3 6h10l-3-3M15 12H5l3 3' })],
+      wave: [h('path', { d: 'M2 9c2-4 4-4 6 0s4 4 6 0 2-2 2-2' })],
+      box: [h('rect', { x: 3, y: 3, width: 12, height: 12, rx: 2 }), h('path', { d: 'M3 8h12' })],
+      pin: [h('circle', { cx: 9, cy: 7, r: 3.5 }), h('path', { d: 'M9 10.5V16' })],
+      lock: [h('rect', { x: 4, y: 8, width: 10, height: 8, rx: 2 }), h('path', { d: 'M6 8V6a3 3 0 0 1 6 0v2' })],
+    };
+    return h('svg', S, ...(map[kind] || map.ring));
+  }
+  renderVals() {
+    const s = this.state, set = o => this.setState(o), cur = this.props.current || '', isM = s.isMobile;
+    const home = '/';
+    const defs = [
+      { key: 'solutions', label: 'Solutions', tagline: 'Four ways to work with AQ Pay.', blurb: 'License our portal, process through us, or bring us in to design your payment stack.', cta: 'Compare solutions', ctaHref: home + '#platform', items: [
+        ['White-Label Payment Gateway', 'License the portal and launch your own branded payments business.', '/white-label-gateway', 'portal'],
+        ['Merchant Services', 'Accounts, gateway integration, billing and multi-currency acceptance.', '/merchant-services', 'box'],
+        ['High-Risk Payment Processing', 'Consultation, acquirer introductions, underwriting help and risk mitigation.', '/high-risk-processing', 'lock'],
+        ['Payment Consulting', 'Payment stack architecture, operations and dispute strategy.', '/about#consulting', 'wave'],
+        ['Payment Orchestration', 'One API, many providers, intelligent routing and failover.', '/payment-orchestration', 'route'],
+        ['Embedded Payments', 'Payments built into your software, platform or marketplace.', '/industries#marketplaces', 'code']] },
+      { key: 'platform', label: 'Platform', tagline: 'Every capability in one gateway core.', blurb: 'Explore the modules behind the portal — from routing to reconciliation.', cta: 'See how it fits together', ctaHref: '/white-label-gateway#operations', items: [
+        ['Payment Gateway', 'Authorization, capture, refunds and tokenized payments via one API.', '/api-reference#payments', 'portal'],
+        ['Intelligent Routing', 'Rule-based primary selection with cascading and failover.', '/payment-orchestration#routing', 'route'],
+        ['Gateway Connectivity', 'Maintained connectors to acquirers, PSPs and alternative methods.', '/payment-orchestration#connectivity', 'node'],
+        ['Merchant Management', 'Onboarding, KYB data capture, configuration and lifecycle.', '/white-label-gateway#merchants', 'grid'],
+        ['Transaction Management', 'Search, trace, refund and dispute every transaction.', '/merchant-services#transactions', 'layers'],
+        ['Risk & Fraud', 'Pre-authorization screening, 3-D Secure and review queues.', '/high-risk-processing#chargebacks', 'lock'],
+        ['Reconciliation & Settlements', 'Match provider statements to transactions and payouts.', '/white-label-gateway#operations', 'arrows'],
+        ['Analytics & Intelligence', 'Approval, decline and cost analysis across every route.', '/payment-orchestration#analytics', 'bars'],
+        ['White-Label Infrastructure', 'Multi-tenant branding, partner hierarchy and billing.', '/white-label-gateway#infrastructure', 'diamond']] },
+      { key: 'industries', label: 'Industries', tagline: 'Built for demanding business models.', blurb: 'Patterns and provider mixes tuned to how your sector actually transacts.', cta: 'Browse industries', ctaHref: '/industries', items: [
+        ['E-commerce', 'Checkout conversion, multi-currency and APM coverage.', '/industries#ecommerce', 'box'],
+        ['Subscription Businesses', 'Recurring billing, retries and card lifecycle handling.', '/industries#subscriptions', 'ring'],
+        ['Digital Products & Services', 'Instant delivery, fraud screening and global reach.', '/industries#digital', 'code'],
+        ['Travel & Hospitality', 'High tickets, delayed delivery and multi-currency settlement.', '/industries#travel', 'pin'],
+        ['Marketplaces', 'Sub-merchant onboarding and split settlement.', '/industries#marketplaces', 'grid'],
+        ['Gaming & Regulated Industries', 'Specialist acquiring, eligibility-dependent.', '/industries#regulated', 'lock']] },
+      { key: 'developers', label: 'Developers', tagline: 'Integrate once, route anywhere.', blurb: 'REST API, webhooks, sandbox and planned SDKs — documented for engineers.', cta: 'Developer overview', ctaHref: '/developers', items: [
+        ['API Overview', 'Resources, authentication and idempotency.', '/developers', 'code'],
+        ['Quick Start', 'First sandbox payment in four steps.', '/developers#quick-start', 'arrows'],
+        ['API Reference', 'Every endpoint, parameter and response.', '/api-reference', 'doc'],
+        ['Webhooks', 'Signed event delivery with retries.', '/api-reference#webhooks', 'wave'],
+        ['Sandbox', 'Test cards, simulated providers and declines.', '/developers#sandbox', 'box'],
+        ['Integration Guides', 'Hosted checkout, server-to-server, platforms.', '/developers#guides', 'layers'],
+        ['SDKs', 'Planned server and client libraries.', '/developers#sdks', 'grid']] },
+      { key: 'resources', label: 'Resources', tagline: 'Payments knowledge, plainly written.', blurb: 'Guides and references for teams building or buying payment infrastructure.', cta: 'Read the blog', ctaHref: '/blog', items: [
+        ['Blog', 'Perspectives on orchestration, risk and white-label models.', '/blog', 'doc'],
+        ['Guides', 'In-depth guides to gateways, routing and underwriting.', '/blog/category/guides', 'layers'],
+
+        ['FAQs', 'Straight answers to common questions.', '/faq', 'ring'],
+      ] },
+      { key: 'company', label: 'Company', tagline: 'A technology partner, not just a vendor.', blurb: 'Who we are, how we work with partners, and how we protect your data.', cta: 'Get in touch', ctaHref: '/book-a-demo#contact', items: [
+        ['About', 'Our mission and how we work.', '/about', 'ring'],
+        ['Partner Program', 'Referral, reseller and white-label partnerships.', '/partner-program', 'node'],
+        ['Contact', 'Sales, support and press.', '/book-a-demo#contact', 'wave'],
+        ['Security', 'Platform controls and attestations.', '/white-label-gateway#infrastructure', 'lock'],
+        ['Legal', 'Privacy, terms, cookies and acceptable use.', '/privacy', 'doc']] },
+    ];
+    const navs = defs.map(n => ({ ...n, isOpen: s.menu === n.key, color: s.menu === n.key || cur === n.key ? '#F4F7FC' : '#AEB9CC', bg: cur === n.key ? 'rgba(255,255,255,.06)' : 'transparent', open: () => set({ menu: n.key }), toggle: () => set({ menu: s.menu === n.key ? null : n.key }), mobileOpen: s.mobileGroup === n.key, mobileSign: s.mobileGroup === n.key ? '−' : '+', toggleMobile: () => set({ mobileGroup: s.mobileGroup === n.key ? null : n.key }), items: n.items.map(([t, d, href, g]) => ({ t, d, href, icon: this.icon(g), bg: href.split('#')[0] === (this.props.page || '') ? 'rgba(110,155,255,.07)' : 'transparent' })) }));
+    return { navs, activeMenu: navs.find(n => n.key === s.menu) || navs[0], menuOpen: !!s.menu && !isM, closeMenu: () => set({ menu: null }), mobileOpen: s.mobileOpen, toggleMobile: () => set({ mobileOpen: !s.mobileOpen, menu: null }), desktopDisplay: isM ? 'none' : 'flex', mobileDisplay: isM ? 'flex' : 'none', homeHref: home, loginHref: 'https://portal.aqpay.services/' };
+  }
+}
+</script></div>
+<main>
+<article>
+<div class="article-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><a href="/blog/category/guides">Guides</a></nav>
+  <h1>Approval rate optimization: check the traffic mix before changing routes</h1>
+  <p class="lede">Improve approval rate optimization with a worked traffic-mix example, clear metric definitions and a practical checklist for comparing payment cohorts.</p>
+  <div class="byline"><img src="/aq-mark.svg" alt="" width="28" height="28"><span>AQ Pay Payments Team</span><span>·</span><time datetime="2026-12-11">11 December 2026</time><span>·</span><span>5 min read</span></div>
+  <div class="cover"><img src="/blog/covers/approval-rate-optimization.jpg?v=d2bf55db" alt="Navy paired stacked bars show an illustrative traffic mix changing from 90 percent group A to 50 percent group A, with aggregate approval falling from 87 to 75 percent." width="1200" height="630" fetchpriority="high"></div>
+</div></div>
+<div class="article"><div class="wrap"><div class="layout">
+  <div class="prose">
+    <aside class="takeaways"><h2>Key takeaways</h2><ul><li>Define the denominator and outcome before comparing approval rates.</li><li>A changing traffic mix can move the overall percentage even when each group performs identically.</li><li>Use comparable groups and operational guardrails before changing routing or retry policy.</li></ul></aside>
+    <p>Approval rate optimization starts with a trustworthy comparison. Before changing payment routes, confirm what the metric counts and whether the traffic being compared is similar. A lower overall approval percentage can reflect a different customer mix even when the underlying groups perform exactly as before.</p>
+<p>For teams using a <a href="/payment-orchestration">payment orchestration platform</a>, this matters because routing decisions can be made quickly while measurement errors remain hidden. Changing a provider connection in response to the wrong explanation can create extra work without addressing the actual cause of the headline movement.</p>
+<p>This guide uses an original, illustrative traffic-mix example to show how to investigate the number. It does not propose a universal approval benchmark, claim a provider is better or recommend retrying transactions outside the relevant provider and scheme rules.</p>
+<h2 id="approval-rate-optimization-needs-a-defined-denominator">Approval rate optimization needs a defined denominator</h2>
+<p>Write the metric as a sentence before plotting it. For example: approved first authorisation attempts divided by all first authorisation attempts submitted in a specified population. State what counts as an attempt, which statuses qualify and how unresolved results are handled.</p>
+<p>An order-level measure answers a different question: how many distinct orders in the population reached the chosen outcome within a defined period? If some orders have several attempts, an attempt-based denominator and an order-based denominator will not mean the same thing.</p>
+<p>Official <a href="https://docs.optimizedpayments.com/harmonize/metrics" rel="noopener" target="_blank">payment analytics metric definitions</a> distinguish order approval measures from attempt and retry measures. Use that distinction as a prompt to inspect your own provider’s definitions. Do not assume two dashboards use the same denominator because both display an “approval rate”.</p>
+<p>Keep authentication, authorisation, capture and settlement separate in the analysis. A customer passing an authentication step is not itself evidence of an authorised payment, and an authorisation is not evidence that the full amount has settled.</p>
+<h2 id="segment-before-explaining-a-change">Segment before explaining a change</h2>
+<p>Choose dimensions that help explain your actual business, such as merchant, payment method, customer market, currency, transaction type or provider route. Keep the segmentation small enough that an analyst can explain it and large enough that each group has useful observations.</p>
+<p>Start with existing fields whose meanings are stable. Do not classify one period by issuing country and another by billing country and then describe the groups as identical. Record missing or unknown values rather than quietly dropping them from the denominator.</p>
+<p>Separate changes in composition from changes within a group. If one period contains more of a group that historically has a lower measured approval percentage, the combined rate can decline even when no group’s rate changes. This is a weighting effect, not evidence by itself of deteriorating processing.</p>
+<p>Our <a href="/blog/smart-payment-routing">smart payment routing guide</a> covers operational route selection. Use the analysis here before deciding that a routing change is the appropriate next action.</p>
+<h2 id="worked-example-87-percent-becomes-75-percent">Worked example: 87 percent becomes 75 percent</h2>
+<p>Consider a fictional merchant with two payment groups, A and B. In both periods, group A has a first-attempt approval rate of 90 percent and group B has a rate of 60 percent. The rates and counts below are invented for explanation, not industry benchmarks or customer results.</p>
+<p>In period one, there are 900 attempts in A and 100 in B. Approved attempts are 810 and 60 respectively: 870 out of 1,000, or 87 percent overall.</p>
+<p>In period two, there are 500 attempts in each group. Approved attempts are 450 in A and 300 in B: 750 out of 1,000, or 75 percent overall. Neither group’s approval percentage changed, but the combined percentage fell by 12 percentage points.</p>
+<table>
+<thead>
+<tr>
+<th>Period</th>
+<th>Group A attempts / approvals</th>
+<th>Group B attempts / approvals</th>
+<th>Overall approval</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One</td>
+<td>900 / 810</td>
+<td>100 / 60</td>
+<td>870 / 1,000 = 87%</td>
+</tr>
+<tr>
+<td>Two</td>
+<td>500 / 450</td>
+<td>500 / 300</td>
+<td>750 / 1,000 = 75%</td>
+</tr>
+</tbody></table>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative approval comparison: unchanged group rates of 90 and 60 percent produce overall rates of 87 and 75 percent because the traffic mix changes" viewBox="0 0 760 250" font-family="Inter, sans-serif">
+<rect width="760" height="250" rx="20" fill="#0F1729"/><text x="28" y="37" fill="#F4F7FC" font-size="21">Same group performance · different traffic weights</text><text x="28" y="89" fill="#F4F7FC" font-size="18">Period 1</text><rect x="135" y="66" width="450" height="32" fill="#6E9BFF"/><rect x="585" y="66" width="50" height="32" fill="#E6C27A"/><text x="661" y="90" fill="#F4F7FC" font-size="24">87%</text><text x="28" y="149" fill="#F4F7FC" font-size="18">Period 2</text><rect x="135" y="126" width="250" height="32" fill="#6E9BFF"/><rect x="385" y="126" width="250" height="32" fill="#E6C27A"/><text x="661" y="150" fill="#F4F7FC" font-size="24">75%</text><text x="28" y="197" fill="#6E9BFF" font-size="16">A: 90% approval in both periods</text><text x="390" y="197" fill="#E6C27A" font-size="16">B: 60% approval in both periods</text><text x="28" y="229" fill="#AEB9CC" font-size="14">Bar widths represent traffic share; percentages at right are aggregate approval rates.</text></svg>
+<figcaption>The headline decline is fully explained by the illustrative mix change.</figcaption>
+</figure>
+
+<p>To compare the second period using the first period’s weights, calculate 90 percent of 90 percent plus 10 percent of 60 percent. The result is still 87 percent. This standardised view helps isolate composition; it does not establish causation or predict what would happen if traffic were deliberately rerouted.</p>
+<p>The next business question is why group B’s share increased. A campaign, market expansion or change in merchant portfolio might explain it. Check the real records before deciding which explanation applies. Keep the actual aggregate alongside the standardised view rather than replacing an inconvenient number.</p>
+<h2 id="make-retry-outcomes-visible-without-rewarding-extra-attempts">Make retry outcomes visible without rewarding extra attempts</h2>
+<p>If a routing change also changes retry behaviour, report how many additional attempts were submitted and how many distinct orders eventually reached the chosen outcome. A higher count of approvals can be misleading if the same order generates multiple successful operations or an unintended duplicate charge.</p>
+<p>Use a consistent observation window. A newly created order has had less time to complete than an order from an earlier reporting period. Either wait for comparable maturity or label the current cohort as incomplete; do not compare provisional outcomes with fully observed ones as if they were equivalent.</p>
+<p>Treat uncertain provider outcomes separately from confirmed declines. Before any retry, the operational system must follow supported status-resolution and retry rules. This measurement guide is not an instruction to resubmit ambiguous transactions.</p>
+<p>The <a href="/developers">developer overview</a> can help your team prepare questions about references, status events and provider response mapping. The analysis should be reproducible from those records rather than relying on a manually edited chart.</p>
+<h2 id="design-a-change-you-can-evaluate">Design a change you can evaluate</h2>
+<p>State one hypothesis and one primary outcome before the test. For example, a particular integration correction may reduce a specific class of failed requests within an eligible group. Define the affected population and the evidence that would support or contradict the hypothesis.</p>
+<p>Where appropriate, compare similar groups over the same period and account for differences in market, merchant and transaction mix. A before-and-after chart alone cannot separate the effect of a configuration change from simultaneous changes in traffic.</p>
+<p>Include guardrails for duplicate operations, latency, processing cost and later risk outcomes. The appropriate measures depend on the change and on what your providers can report. Do not remove a necessary risk control simply because a short-term approval percentage improves.</p>
+<p>Use <a href="/merchant-services">merchant services reporting</a> to connect payment observations to the relevant downstream records. Claims about revenue or settlement need those records, not only authorisation counts.</p>
+<h2 id="review-the-result-before-expanding">Review the result before expanding</h2>
+<ol>
+<li>Confirm the metric definition, population and observation window are unchanged.</li>
+<li>Compare the traffic mix and the rates within each meaningful group.</li>
+<li>Show first attempts and later outcomes without hiding additional attempts.</li>
+<li>Check data completeness, unknown statuses and duplicate operations.</li>
+<li>Review operational and risk guardrails before drawing a commercial conclusion.</li>
+<li>Record uncertainty and decide whether more evidence is needed.</li>
+</ol>
+<p>AQ Pay provides technology and does not hold client funds by default. Approval decisions remain with the relevant payment parties, and no configuration guarantees a higher rate. For the next step, explore <a href="/payment-orchestration">AQ Pay payment orchestration</a> and <a href="/book-a-demo">book a routing and measurement discussion</a> with your metric definitions and an anonymised cohort breakdown.</p>
+
+    <section class="faq" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2><details><summary>What is approval rate optimization?</summary><p>It is the work of understanding and improving legitimate payment approvals using reliable measurements and appropriate operational changes. Start by defining which attempts or orders are counted and which outcome qualifies as approved.</p></details><details><summary>Why can the total approval rate fall when each segment is unchanged?</summary><p>The overall rate is weighted by the number of records in each segment. If a larger share of traffic moves into a lower-approval group, the aggregate can fall without either group becoming worse.</p></details><details><summary>Should retries be included in approval reporting?</summary><p>Show them explicitly rather than mixing them invisibly into a metric. Report first-attempt performance and later outcomes for a defined order population, with a stated observation window.</p></details><details><summary>Can a higher authorisation rate prove higher settled revenue?</summary><p>No. Authorisation, capture, settlement and later losses are different observations. Check the relevant downstream outcomes before claiming a commercial improvement.</p></details></section>
+    <section class="cta"><div><h2>See it on your own use case</h2><p>A 45-minute working session with the team that runs AQ Pay — no scripted pitch.</p></div><a class="btn" href="/book-a-demo">Book a Demo</a></section>
+    <div class="author"><img src="/aq-mark.svg" alt="" width="44" height="44"><div><strong>AQ Pay Payments Team</strong>The engineers and payment specialists who build and operate AQ Pay's gateway and orchestration platform.</div></div>
+  </div>
+  <aside class="toc" aria-label="On this page"><span class="mono" style="color:var(--faint)">On this page</span><ol><li><a href="#approval-rate-optimization-needs-a-defined-denominator">Approval rate optimization needs a defined denominator</a></li><li><a href="#segment-before-explaining-a-change">Segment before explaining a change</a></li><li><a href="#worked-example-87-percent-becomes-75-percent">Worked example: 87 percent becomes 75 percent</a></li><li><a href="#make-retry-outcomes-visible-without-rewarding-extra-attempts">Make retry outcomes visible without rewarding extra attempts</a></li><li><a href="#design-a-change-you-can-evaluate">Design a change you can evaluate</a></li><li><a href="#review-the-result-before-expanding">Review the result before expanding</a></li><li><a href="#faq">FAQ</a></li></ol><a class="btn" href="/book-a-demo">Book a Demo</a></aside>
+</div></div></div>
+</article>
+<section class="related"><div class="wrap"><h2>Keep reading</h2><div class="grid"><a class="card" href="/blog/white-label-payment-gateway-pricing">
+  <img src="/blog/covers/white-label-payment-gateway-pricing.jpg?v=8d659486" alt="Navy cost comparison shows two illustrative quote formula cards, one charging attempts and another charging successful payments with a usage minimum." width="1200" height="630" loading="lazy" decoding="async">
+  <span class="body"><span class="mono cat">Guides</span><h3>White-label payment gateway pricing: compare billable units and minimums</h3><p>Compare white-label payment gateway pricing using billable events, included usage and minimums, with an illustrative cost model and downloadable worksheet.</p>
+  <span class="meta"><time datetime="2026-12-11">11 December 2026</time><span>5 min read</span></span></span></a><a class="card" href="/blog/white-label-payment-gateway-migration">
+  <img src="/blog/covers/white-label-payment-gateway-migration.jpg?v=c6df0a92" alt="Navy cutover timeline separates new payment traffic from a continuing historical servicing lane carrying refund, dispute and report cases." width="1200" height="630" loading="lazy" decoding="async">
+  <span class="body"><span class="mono cat">Guides</span><h3>White-label payment gateway migration: keep old payments serviceable</h3><p>Plan a white-label payment gateway migration that preserves refunds, dispute cases and historical records while new payments move to the replacement.</p>
+  <span class="meta"><time datetime="2026-12-10">10 December 2026</time><span>6 min read</span></span></span></a><a class="card" href="/blog/white-label-payment-gateway-providers">
+  <img src="/blog/covers/white-label-payment-gateway-providers.jpg?v=dc0a242e" alt="Navy comparison compass with ten provider markers around a central shortlist and three evaluation lenses: operating model, market fit and evidence." width="1200" height="630" loading="lazy" decoding="async">
+  <span class="body"><span class="mono cat">Guides</span><h3>10 white-label payment gateway providers: India and global guide</h3><p>Compare 10 white-label payment gateway providers with official sources, practical buying questions and an India checklist for partners and payment methods.</p>
+  <span class="meta"><time datetime="2026-12-09">9 December 2026</time><span>7 min read</span></span></span></a></div></div></section>
+</main>
+<footer class="ftr"><div class="wrap">
+  <div class="ftr-grid">
+    <div><a class="brand" href="/" aria-label="AQ Pay home"><img src="/aq-pay-logo.svg" alt="" width="164" height="44" style="display:block;flex:none;width:164px;height:44px"></a>
+      <p>White-label gateway, orchestration and merchant services infrastructure for PSPs, platforms and merchants.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/book-a-demo" style="font-size:14px;padding:10px 18px">Book a Demo</a><a class="btn btn-ghost" href="https://portal.aqpay.services/" target="_blank" rel="noopener" style="font-size:14px">Portal login ↗</a></div></div>
+    <nav aria-label="Solutions"><h3>Solutions</h3><ul><li><a href="/white-label-gateway">White-Label Gateway</a></li><li><a href="/merchant-services">Merchant Services</a></li><li><a href="/high-risk-processing">High-Risk Processing</a></li><li><a href="/payment-orchestration">Payment Orchestration</a></li><li><a href="/about#consulting">Payment Consulting</a></li><li><a href="/industries">Industries</a></li></ul></nav>
+    <nav aria-label="Platform"><h3>Platform</h3><ul><li><a href="/payment-orchestration#routing">Intelligent Routing</a></li><li><a href="/payment-orchestration#connectivity">Gateway Connectivity</a></li><li><a href="/high-risk-processing#chargebacks">Risk &amp; Fraud</a></li><li><a href="/white-label-gateway#operations">Reconciliation</a></li><li><a href="/white-label-gateway#infrastructure">Security</a></li></ul></nav>
+    <nav aria-label="Developers"><h3>Developers</h3><ul><li><a href="/developers">Overview</a></li><li><a href="/developers#quick-start">Quick Start</a></li><li><a href="/api-reference">API Reference</a></li><li><a href="/api-reference#webhooks">Webhooks</a></li><li><a href="/developers#sandbox">Sandbox</a></li></ul></nav>
+    <nav aria-label="Company"><h3>Company</h3><ul><li><a href="/about">About</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQs</a></li><li><a href="/partner-program">Partner Program</a></li><li><a href="/book-a-demo#contact">Contact</a></li><li><a href="mailto:hello@aqpay.services">hello@aqpay.services</a></li></ul></nav>
+  </div>
+  <div class="ftr-base"><div data-pci style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px"><img src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="120" height="46" loading="lazy" style="display:block;flex:none;width:120px;height:46px"><div style="min-width:0;line-height:1.5"><div style="color:#F4F7FC;font-weight:600;font-size:14px">PCI DSS v4.0.1 Level 1 Service Provider</div></div></div><span>Services are subject to industry eligibility, geographic restrictions, underwriting and partner approval. AQ Pay is a technology provider and does not hold or move client funds unless expressly stated in a service agreement.</span>
+    <div class="row"><span>© 2026 AQ Pay LLC. Registered in Nevis. All rights reserved.</span><span style="display:flex;gap:18px"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/licences">Licences</a><a href="/acceptable-use">Acceptable use</a></span></div></div>
+</div></footer>
+</body>
+</html>
