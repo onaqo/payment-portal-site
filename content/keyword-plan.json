@@ -287,9 +287,11 @@
       "cluster": "risk",
       "intent": "informational",
       "linkTo": "/developers",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "pci-dss-4-0-compliance",
+      "date": "2026-12-12",
+      "editorialTrack": "payments",
+      "searchIntent": "Evaluate current service scope, evidence and control ownership"
     },
     {
       "primaryKeyword": "ISO reseller program",
@@ -632,9 +634,10 @@
       "intent": "commercial",
       "linkTo": "/white-label-gateway",
       "editorialTrack": "white-label",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "white-label-merchant-portal-branding",
+      "date": "2026-12-12",
+      "searchIntent": "Evaluate branding scope and operational ownership before launch"
     },
     {
       "primaryKeyword": "white-label payment gateway providers",
@@ -649,6 +652,36 @@
       "slug": "white-label-payment-gateway-providers",
       "date": "2026-12-09",
       "publicationReason": "Additional article explicitly requested by user on 2026-12-09; authorised named-provider comparison with direct primary citations."
+    },
+    {
+      "primaryKeyword": "white-label payment reporting",
+      "workingTitle": "White-label payment reporting: define merchant, branch and currency views",
+      "market": "Global",
+      "category": "Guides",
+      "linkTo": "/white-label-gateway",
+      "status": "todo",
+      "editorialTrack": "white-label",
+      "researchReference": "https://www.nmi.com/products/payment-gateway/"
+    },
+    {
+      "primaryKeyword": "white-label gateway connector acceptance",
+      "workingTitle": "White-label gateway connector acceptance: what to verify before activation",
+      "market": "Global",
+      "category": "Guides",
+      "linkTo": "/white-label-gateway",
+      "status": "todo",
+      "editorialTrack": "white-label",
+      "researchReference": "https://akurateco.com/"
+    },
+    {
+      "primaryKeyword": "white-label payment support escalation",
+      "workingTitle": "White-label payment support escalation: assign incident and merchant communication owners",
+      "market": "Global",
+      "category": "Guides",
+      "linkTo": "/white-label-gateway",
+      "status": "todo",
+      "editorialTrack": "white-label",
+      "researchReference": "https://www.decta.com/"
     }
   ]
 }
