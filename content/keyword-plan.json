@@ -313,9 +313,11 @@
       "cluster": "orchestration",
       "intent": "informational",
       "linkTo": "/payment-orchestration",
-      "status": "todo",
-      "slug": null,
-      "date": null
+      "status": "published",
+      "slug": "cross-border-payments",
+      "date": "2026-12-13",
+      "editorialTrack": "payments",
+      "searchIntent": "Evaluate acquiring and currency arrangements for international card acceptance"
     },
     {
       "primaryKeyword": "UPI payments for businesses",
@@ -659,9 +661,12 @@
       "market": "Global",
       "category": "Guides",
       "linkTo": "/white-label-gateway",
-      "status": "todo",
+      "status": "published",
       "editorialTrack": "white-label",
-      "researchReference": "https://www.nmi.com/products/payment-gateway/"
+      "researchReference": "https://www.nmi.com/products/payment-gateway/",
+      "date": "2026-12-13",
+      "slug": "white-label-payment-reporting",
+      "searchIntent": "Specify and evaluate merchant-facing report definitions and acceptance tests"
     },
     {
       "primaryKeyword": "white-label gateway connector acceptance",
