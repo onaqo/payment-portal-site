@@ -25,7 +25,8 @@ export function init() {
   };
   wires(); if (window.ResizeObserver && hv) { var ro = new ResizeObserver(wires); ro.observe(hv); } if (document.fonts && document.fonts.ready) document.fonts.ready.then(wires);
   const stopSlides = initSlides(root);
-  return function () { io.disconnect(); stopSlides(); };
+  const stopHero = initHero3(root);
+  return function () { io.disconnect(); stopSlides(); stopHero(); };
 }
 
 function initSlides(root) {
@@ -74,4 +75,49 @@ function initSlides(root) {
   size.observe(track);
   schedule();
   return () => { clearInterval(timer); listeners.abort(); view.disconnect(); size.disconnect(); };
+}
+
+const AQ3 = [
+  { l1: 'Your payment gateway.', l2: 'Your brand.', sub: 'Launch a gateway under your own name, logo and domain. Your merchants sign with you; AQ Pay runs the engine underneath.', cta: 'Apply for white-label', href: '/apply-white-label', chips: ['Your logo', 'Your domain', 'Your pricing', 'Sub-partners', 'Merchant portal', 'Fee schedules'], th: 0 },
+  { l1: 'Accept every payment.', l2: 'Get paid faster.', sub: 'Cards, UPI, wallets and bank transfers through one integration, with payouts, settlements and reporting in one portal.', cta: 'Apply for a merchant account', href: '/apply', chips: ['Cards', 'UPI', 'Wallets', 'Payouts', 'Settlements', 'Refunds'], th: 3 },
+  { l1: 'A merchant account', l2: 'built for your industry.', sub: 'We assess your profile, introduce acquirers that serve your sector and help you through underwriting. Approval is decided by the acquirer.', cta: 'Start your application', href: '/apply', chips: ['iGaming', 'Sports betting', 'Forex', 'Crypto', 'Nutraceuticals', 'Travel'], th: 2 },
+  { l1: 'Payments inside', l2: 'your product.', sub: 'One API for payments, merchants and payouts, with signed webhooks and a sandbox to build against today.', cta: 'Read the docs', href: '/developers', chips: ['REST API', 'Webhooks', 'Sandbox', 'Merchants API', 'Split payouts', 'Idempotency'], th: 1 },
+];
+
+function initHero3(root) {
+  const hero = root.querySelector('.aq3');
+  if (!hero) return () => {};
+  const ac = new AbortController();
+  const on = (t, n, f, o) => t.addEventListener(n, f, Object.assign({ signal: ac.signal }, o));
+  const tabs = [...hero.querySelectorAll('[role="tab"]')];
+  const copy = hero.querySelector('.aq3-copy');
+  const l1 = hero.querySelector('.aq3-l1'), l2 = hero.querySelector('.aq3-l2'), sub = hero.querySelector('.aq3-sub');
+  const main = hero.querySelector('.aq3-main');
+  const chips = [...hero.querySelectorAll('.aq3-chip b')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const pick = (i, focus) => {
+    const p = AQ3[i]; if (!p || String(i) === hero.dataset.ps) return;
+    hero.dataset.ps = i; hero.dataset.th = p.th;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    l1.textContent = p.l1; l2.textContent = p.l2; sub.textContent = p.sub;
+    main.firstChild.textContent = p.cta + ' '; main.setAttribute('href', p.href);
+    chips.forEach((c, k) => { c.textContent = p.chips[k]; c.classList.remove('swap'); });
+    copy.classList.remove('swap'); void copy.offsetWidth; copy.classList.add('swap');
+    chips.forEach(c => c.classList.add('swap'));
+  };
+  tabs.forEach((t, i) => on(t, 'click', () => pick(i)));
+  on(hero.querySelector('[role="tablist"]'), 'keydown', e => {
+    const cur = +hero.dataset.ps, n = tabs.length;
+    const k = { ArrowRight: cur + 1, ArrowDown: cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, Home: 0, End: n - 1 }[e.key];
+    if (k === undefined) return;
+    e.preventDefault(); pick((k + n) % n, true);
+  });
+  if (matchMedia('(pointer:fine)').matches && !reduce.matches) {
+    let raf = 0, mx = .5, my = .45;
+    const apply = () => { raf = 0; hero.style.setProperty('--mx', mx.toFixed(3)); hero.style.setProperty('--my', my.toFixed(3)); };
+    on(hero, 'pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; hero.classList.add('hov'); if (!raf) raf = requestAnimationFrame(apply); });
+    on(hero, 'pointerleave', () => { mx = .5; my = .45; hero.classList.remove('hov'); if (!raf) raf = requestAnimationFrame(apply); });
+  }
+  return () => ac.abort();
 }
