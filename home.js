@@ -26,7 +26,8 @@ export function init() {
   wires(); if (window.ResizeObserver && hv) { var ro = new ResizeObserver(wires); ro.observe(hv); } if (document.fonts && document.fonts.ready) document.fonts.ready.then(wires);
   const stopSlides = initSlides(root);
   const stopHero = initHero3(root);
-  return function () { io.disconnect(); stopSlides(); stopHero(); };
+  const stopX = initInteractive(root);
+  return function () { io.disconnect(); stopSlides(); stopHero(); stopX(); };
 }
 
 function initSlides(root) {
@@ -120,4 +121,131 @@ function initHero3(root) {
     on(hero, 'pointerleave', () => { mx = .5; my = .45; hero.classList.remove('hov'); if (!raf) raf = requestAnimationFrame(apply); });
   }
   return () => ac.abort();
+}
+
+const XJ = [
+  { t: 'Branded checkout', tag: '01 · Checkout', d: 'Hosted pages, embedded fields or your own UI, on your domain, in your colours.', chips: ['Hosted', 'Embedded', 'API'], link: 'White-label gateway', href: '/white-label-gateway', g: ['20%', '30%'] },
+  { t: 'Tokenisation', tag: '02 · Security', d: 'Card numbers become tokens before they reach your systems.', chips: ['Hosted fields', 'Network tokens', 'PCI DSS Level 1'], link: 'Security', href: '/white-label-gateway#infrastructure', g: ['80%', '20%'] },
+  { t: 'Smart routing', tag: '03 · Orchestration', d: 'Rules pick the processor for each method, country and amount, with cascades on soft declines.', chips: ['Rules', 'Cascades', 'Failover'], link: 'Payment orchestration', href: '/payment-orchestration', g: ['50%', '50%'] },
+  { t: 'Risk and 3-D Secure', tag: '04 · Risk', d: 'Screening rules and 3-D Secure decisions before authorisation.', chips: ['Screening', '3-D Secure', 'Chargeback alerts'], link: 'High-risk processing', href: '/high-risk-processing', g: ['20%', '80%'] },
+  { t: 'Payouts and settlement', tag: '05 · Money movement', d: 'Payouts, settlements and fees reconciled against every payment.', chips: ['Payouts', 'Settlements', 'Fee schedules'], link: 'Merchant services', href: '/merchant-services', g: ['80%', '75%'] },
+  { t: 'Reporting and AI operations', tag: '06 · Insight', d: 'Reports, exports and an assistant that explains declines and trends in plain words.', chips: ['Reports', 'Exports', 'AI assistant'], link: 'See the portal', href: '#portal-tour', g: ['50%', '15%'] },
+];
+const XC = [
+  'curl https://sandbox.api.yourbrand.example/v1/payments \\\n  -H "Authorization: Bearer sk_sandbox_…" \\\n  -H "Idempotency-Key: order-8841" \\\n  -H "Content-Type: application/json" \\\n  -d \'{ "amount": 12800, "currency": "EUR",\n        "payment_method": { "token": "tok_…" } }\'',
+  'const res = await fetch("https://sandbox.api.yourbrand.example/v1/payments", {\n  method: "POST",\n  headers: {\n    Authorization: "Bearer sk_sandbox_…",\n    "Idempotency-Key": "order-8841",\n  },\n  body: JSON.stringify({ amount: 12800, currency: "EUR",\n    payment_method: { token: "tok_…" } }),\n});',
+  'res = requests.post(\n    "https://sandbox.api.yourbrand.example/v1/payments",\n    headers={"Authorization": "Bearer sk_sandbox_…",\n             "Idempotency-Key": "order-8841"},\n    json={"amount": 12800, "currency": "EUR",\n          "payment_method": {"token": "tok_…"}},\n)',
+];
+
+function initInteractive(root) {
+  const ac = new AbortController(), timers = [];
+  const on = (t, n, f, o) => t && t.addEventListener(n, f, Object.assign({ signal: ac.signal }, o));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = (el, f) => { if (!el) return; const o = new IntersectionObserver(es => es.forEach(e => f(e.isIntersecting)), { threshold: .25 }); o.observe(el); ac.signal.addEventListener('abort', () => o.disconnect()); };
+
+  // 1. brand configurator
+  const xb = root.querySelector('#brand');
+  if (xb) {
+    const input = xb.querySelector('.xb-in-name'), r = xb.querySelector('.xb-r');
+    input.maxLength = 24; input.value = 'Northwind Pay';
+    const lum = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((a, v, i) => a + v * [.2126, .7152, .0722][i], 0); };
+    const paint = () => {
+      const name = input.value.trim() || 'Your Brand';
+      xb.querySelectorAll('[data-b="name"]').forEach(e => { e.textContent = name; });
+      xb.querySelectorAll('[data-b="init"]').forEach(e => { e.textContent = name[0].toUpperCase(); });
+      xb.querySelectorAll('[data-b="slug"]').forEach(e => { e.textContent = name.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'yourbrand'; });
+    };
+    on(input, 'input', paint);
+    xb.querySelectorAll('.xb-sw button').forEach(b => on(b, 'click', () => {
+      xb.querySelectorAll('.xb-sw button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const c = b.dataset.c; r.style.setProperty('--bc', c); r.style.setProperty('--bi', lum(c) > .4 ? '#060A14' : '#FFFFFF');
+      if (!reduce) { r.classList.remove('flash'); void r.offsetWidth; r.classList.add('flash'); }
+    }));
+    paint();
+  }
+
+  // 5. portal tour
+  const xt = root.querySelector('#portal-tour');
+  if (xt) {
+    const view = xt.querySelector('.xt-view'), zoom = xt.querySelector('.xt-zoom');
+    const T = ['.xt-g3 > div', '.xt-main > .xt-box', '.xt-g2 > div', '.xt-g2 > div:last-child'].map(q => zoom.querySelector(q));
+    const dots = [...xt.querySelectorAll('.xt-dot')];
+    let O = [];
+    const place = () => {
+      const at = el => { let x = 0, y = 0, n = el; while (n && n !== zoom) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return [x, y]; };
+      O = T.map(el => { if (!el) return '50% 50%'; const [x, y] = at(el); return (x / zoom.offsetWidth * 100).toFixed(1) + '% ' + (y / zoom.offsetHeight * 100).toFixed(1) + '%'; });
+      dots.forEach((d, i) => { const [x, y] = O[i].split(' '); d.style.setProperty('--x', x); d.style.setProperty('--y', y); });
+      if (cur >= 0) zoom.style.setProperty('--o', O[cur]);
+    };
+    let cur = -1;
+    place(); if (window.ResizeObserver) { const ro = new ResizeObserver(place); ro.observe(view); ac.signal.addEventListener('abort', () => ro.disconnect()); }
+    const pick = i => {
+      cur = cur === i ? -1 : i;
+      zoom.style.setProperty('--z', cur < 0 ? 1 : 1.5); zoom.style.setProperty('--o', cur < 0 ? '50% 50%' : O[cur]);
+      view.classList.toggle('zoomed', cur >= 0);
+      xt.querySelectorAll('.xt-dot').forEach(d => d.classList.toggle('on', +d.dataset.s === cur));
+      xt.querySelectorAll('.xt-card').forEach(c => c.setAttribute('aria-pressed', +c.dataset.s === cur ? 'true' : 'false'));
+    };
+    xt.querySelectorAll('[data-s]').forEach(b => on(b, 'click', () => pick(+b.dataset.s)));
+  }
+
+  // 2. scroll journey
+  const xj = root.querySelector('#journey');
+  if (xj) {
+    const card = xj.querySelector('.xj-card'), c = xj.querySelector('.xj-c'), btns = [...xj.querySelectorAll('.xj-steps button')];
+    let j = 0;
+    const show = (i, force) => {
+      if (i === j && !force) return; j = i; const s = XJ[i];
+      xj.style.setProperty('--j', i); card.style.setProperty('--gx', s.g[0]); card.style.setProperty('--gy', s.g[1]);
+      xj.querySelector('.xj-n').textContent = (i + 1) + ' / 6';
+      btns.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      c.querySelector('.xj-tag').textContent = s.tag; c.querySelector('.xj-t').textContent = s.t; c.querySelector('.xj-d').textContent = s.d;
+      const chips = c.querySelectorAll('.xj-chips span'); s.chips.forEach((t, k) => { if (chips[k]) chips[k].textContent = t; });
+      const a = c.querySelector('.xj-a'); a.textContent = s.link + ' →'; a.setAttribute('href', s.href);
+      if (!reduce) { c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap'); }
+    };
+    const sticky = () => getComputedStyle(xj.querySelector('.xj-stick')).position === 'sticky';
+    const onScroll = () => {
+      if (!sticky()) return;
+      const r = xj.getBoundingClientRect(), span = xj.offsetHeight - innerHeight;
+      if (span > 0) show(Math.max(0, Math.min(5, Math.floor(Math.min(.999, Math.max(0, -r.top + 72) / span) * 6))));
+    };
+    on(window, 'scroll', onScroll, { passive: true });
+    btns.forEach((b, i) => on(b, 'click', () => {
+      if (sticky()) { const top = xj.getBoundingClientRect().top + scrollY - 72, span = xj.offsetHeight - innerHeight; scrollTo({ top: top + span * (i + .5) / 6, behavior: reduce ? 'auto' : 'smooth' }); }
+      else show(i);
+    }));
+    onScroll();
+  }
+
+  // 3. break a processor
+  const xr = root.querySelector('#routing');
+  if (xr) {
+    const sw = xr.querySelector('.xr-sw'), map = xr.querySelector('.xr-map'), sent = xr.querySelector('[data-r="sent"]'), re = xr.querySelector('[data-r="re"]'), lab = sw.querySelector('span');
+    let out = false, ns = 0, nr = 0, vis = false;
+    on(sw, 'click', () => { out = !out; sw.setAttribute('aria-checked', out ? 'true' : 'false'); map.dataset.out = out ? '1' : '0'; lab.textContent = out ? 'Processor A is down. Turn it back on' : 'Simulate an outage on Processor A'; });
+    seen(xr, v => { vis = v; });
+    timers.push(setInterval(() => { if (!vis || document.hidden) return; ns++; if (out && ns % 2) nr++; sent.textContent = ns.toLocaleString('en-US'); re.textContent = nr.toLocaleString('en-US'); }, 450));
+  }
+
+  // 4. code console
+  const xc = root.querySelector('.xc');
+  if (xc) {
+    const out = xc.querySelector('.xc-t'), resp = xc.querySelector('.xc-resp');
+    resp.textContent = '→ 200 {\n  "id": "pay_…",\n  "status": "authorized",\n  "route": { "provider": "acquirer_a", "attempt": 1 }\n}';
+    let lang = 0, typer = 0, hk = [], started = false;
+    const run = () => {
+      clearInterval(typer); hk.forEach(clearTimeout); xc.classList.remove('resp', 'hook');
+      const code = XC[lang]; let n = 0;
+      const done = () => { out.textContent = code; hk = [setTimeout(() => xc.classList.add('resp'), 350), setTimeout(() => xc.classList.add('hook'), 1300)]; };
+      if (reduce) return done();
+      out.textContent = '';
+      typer = setInterval(() => { n = Math.min(code.length, n + 3); out.textContent = code.slice(0, n); if (n >= code.length) { clearInterval(typer); done(); } }, 22);
+    };
+    xc.querySelectorAll('.xc-tabs button').forEach(b => on(b, 'click', () => { lang = +b.dataset.l; xc.querySelectorAll('.xc-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); run(); }));
+    on(xc.querySelector('.xc-re'), 'click', run);
+    seen(xc, v => { if (v && !started) { started = true; run(); } });
+    ac.signal.addEventListener('abort', () => { clearInterval(typer); hk.forEach(clearTimeout); });
+  }
+  return () => { ac.abort(); timers.forEach(clearInterval); };
 }

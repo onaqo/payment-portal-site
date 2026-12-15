@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=hero3a">
+<link rel="stylesheet" href="home.css?v=x5">
 <style>x-dc{display:none!important}#pre ~ #dc-root{display:none}</style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.aqpay.services/#organization","name":"AQ Pay","url":"https://www.aqpay.services","logo":"https://www.aqpay.services/aq-mark.svg","email":"hello@aqpay.services","description":"White-label payment gateway, payment orchestration and merchant services infrastructure for PSPs, ISOs, platforms and merchants.","contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"hello@aqpay.services","availableLanguage":["English"]}]}</script>
@@ -157,6 +157,49 @@
 <a href="/payment-orchestration"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h9l9-10h9M15 20l9 10h9"/><circle cx="6" cy="20" r="3"/><circle cx="34" cy="10" r="3"/><circle cx="34" cy="30" r="3"/><circle class="route-dot" cx="6" cy="20" r="2"/></svg><strong>Connect multiple processors</strong><span>Explore routing and payment orchestration.</span></a>
 <a href="/merchant-services"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="33" height="24" rx="4"/><path d="M3 15h33M9 25h6"/><path class="paid-check" d="m21 24 4 4 6-8"/></svg><strong>Accept merchant payments</strong><span>Explore merchant services for your business.</span></a>
 </div></section><!-- end services -->
+  <!-- BRAND CONFIGURATOR -->
+  <section id="brand" class="wrap xb" aria-labelledby="xb-h">
+    <div class="xb-in rv">
+      <div class="xb-l">
+        <p class="mono xk">White-label, live</p>
+        <h2 id="xb-h" class="xh">Put your name on it.<br><span>Watch it change.</span></h2>
+        <p class="xp">Type a company name and pick a colour. The checkout, portal and receipt switch to that brand, the way your merchants would see them.</p>
+        <label class="xb-lab" for="xb-name">Your company name</label>
+        <input id="xb-name" class="xb-in-name" type="text" autocomplete="off" placeholder="Your brand">
+        <p class="xb-lab" id="xb-col">Brand colour</p>
+        <div class="xb-sw" role="group" aria-labelledby="xb-col">
+          <button type="button" aria-label="Blue" aria-pressed="true" data-c="#3B5BDB" style="--c: #3B5BDB"></button>
+          <button type="button" aria-label="Green" aria-pressed="false" data-c="#0F8A6A" style="--c: #0F8A6A"></button>
+          <button type="button" aria-label="Orange" aria-pressed="false" data-c="#D9480F" style="--c: #D9480F"></button>
+          <button type="button" aria-label="Violet" aria-pressed="false" data-c="#7C3AED" style="--c: #7C3AED"></button>
+          <button type="button" aria-label="Ink" aria-pressed="false" data-c="#111827" style="--c: #111827"></button>
+          <button type="button" aria-label="Gold" aria-pressed="false" data-c="#E6C27A" style="--c: #E6C27A"></button>
+        </div>
+        <a class="btn btn-p xb-go" href="/apply-white-label">Apply for white-label <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="xb-r" style="--bc: #3B5BDB; --bi: #FFFFFF">
+        <div class="xb-card xb-co">
+          <p class="mono xb-tag">Checkout · example</p>
+          <div class="xb-id"><span class="xb-logo" data-b="init">N</span><b data-b="name">Northwind Pay</b></div>
+          <p class="xb-mute">Amount to pay</p>
+          <p class="xb-amt">$250.00</p>
+          <div class="xb-row on"><span>Card</span><span class="mono">•••• 4242</span></div>
+          <div class="xb-row"><span>UPI</span><span class="mono">pay@bank</span></div>
+          <div class="xb-pay">Pay $250.00</div>
+          <p class="xb-dom mono">pay.<span data-b="slug">northwindpay</span>.com</p>
+        </div>
+        <div class="xb-card xb-po">
+          <div class="xb-poh"><span><i></i><b data-b="name">Northwind Pay</b> Portal</span><span class="mono">Sample</span></div>
+          <div class="xb-pog"><div><p>Merchants</p><b>Your list</b></div><div><p>Payouts</p><b>Scheduled</b></div></div>
+          <div class="xb-bar"><i></i></div>
+        </div>
+        <div class="xb-card xb-re">
+          <p class="mono xb-tag">Receipt email · example</p>
+          <div class="xb-mail"><div class="xb-mh" data-b="name">Northwind Pay</div><div class="xb-mb">Thanks, your payment of <b>$250.00</b> was successful.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 <section data-dc-tpl="249" id="live-demo" class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 20px;">
     <div data-dc-tpl="250" class="dband rv">
       <span data-dc-tpl="251" class="dband-glow" aria-hidden="true"></span>
@@ -176,6 +219,39 @@
   </section>
 
   
+  <!-- PORTAL TOUR -->
+  <section id="portal-tour" class="wrap xt" aria-labelledby="xt-h">
+    <div class="xt-head rv">
+      <div><p class="mono xk">The portal</p><h2 id="xt-h" class="xh">Tap a glowing point<br><span>to look closer.</span></h2></div>
+    </div>
+    <div class="xt-body rv">
+      <div class="xt-win">
+        <div class="xt-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">portal · demo · sample data</span></div>
+        <div class="xt-view">
+          <div class="xt-zoom">
+            <div class="xt-side" aria-hidden="true"><b>Your Brand</b><span class="on">Home</span><span>Transactions</span><span>Routing</span><span>Payouts</span><span>Reports</span></div>
+            <div class="xt-main" aria-hidden="true">
+              <div class="xt-g3"><div><p>Captured volume</p><b class="mono">$1,191.90</b></div><div><p>Approval rate</p><b class="mono">83.3%</b></div><div><p>Average ticket</p><b class="mono">$99.32</b></div></div>
+              <div class="xt-box"><p>Routing rules</p><span>UPI → Processor A <em>active</em></span><span>Cards → Processor B <em>active</em></span><span class="m">Backup on timeout</span></div>
+              <div class="xt-g2"><div class="xt-box"><p>Next payout</p><b class="mono">Scheduled</b></div><div class="xt-box"><p>Assistant</p><span>“Why did this payment decline?”</span></div></div>
+            </div>
+          <button type="button" class="xt-dot" data-s="0" style="--x: 28.5%; --y: 4.5%" aria-label="Live numbers"></button>
+          <button type="button" class="xt-dot" data-s="1" style="--x: 28.5%; --y: 22.8%" aria-label="Routing you can read"></button>
+          <button type="button" class="xt-dot" data-s="2" style="--x: 28.5%; --y: 53.5%" aria-label="Payouts"></button>
+          <button type="button" class="xt-dot" data-s="3" style="--x: 63.7%; --y: 53.5%" aria-label="AI assistant"></button>
+          </div>
+        </div>
+      </div>
+      <div class="xt-list">
+        <button type="button" class="xt-card" data-s="0" aria-pressed="false"><b>Live numbers</b><span>Volume, approval rate and average ticket for any period, per merchant or across your portfolio.</span></button>
+        <button type="button" class="xt-card" data-s="1" aria-pressed="false"><b>Routing you can read</b><span>See and change which processor handles each method, with backups on timeout.</span></button>
+        <button type="button" class="xt-card" data-s="2" aria-pressed="false"><b>Payouts</b><span>Scheduled payouts and settlements, reconciled to each payment.</span></button>
+        <button type="button" class="xt-card" data-s="3" aria-pressed="false"><b>AI assistant</b><span>Ask why a payment declined or what changed this week, in plain words.</span></button>
+        <a class="btn btn-g xt-go" href="https://portal.aqpay.services/login" target="_blank" rel="noopener">Open the live demo <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section data-dc-tpl="282" id="platform" class="wrap" style="position: relative; padding-top: 140px; padding-bottom: 60px;">
     <div data-dc-tpl="283" class="rv" style="max-width: 760px; margin-bottom: 56px;">
       <p data-dc-tpl="284" class="mono" style="margin: 0px 0px 20px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(159, 179, 217);">The platform</p>
@@ -237,6 +313,70 @@
   </section>
 
   
+  <!-- SCROLL JOURNEY -->
+  <section id="journey" class="xj" aria-labelledby="xj-h">
+    <div class="xj-stick">
+      <div class="wrap xj-in">
+        <div class="xj-l">
+          <p class="mono xk">One payment, end to end</p>
+          <h2 id="xj-h" class="xh xh-s">Follow one payment through the platform.</h2>
+          <div class="xj-prog"><span class="mono xj-n">1 / 6</span><div><i></i></div></div>
+          <ol class="xj-steps">
+            <li><button type="button" data-j="0" aria-current="step"><span class="mono">01</span>Branded checkout</button></li>
+            <li><button type="button" data-j="1"><span class="mono">02</span>Tokenisation</button></li>
+            <li><button type="button" data-j="2"><span class="mono">03</span>Smart routing</button></li>
+            <li><button type="button" data-j="3"><span class="mono">04</span>Risk and 3-D Secure</button></li>
+            <li><button type="button" data-j="4"><span class="mono">05</span>Payouts and settlement</button></li>
+            <li><button type="button" data-j="5"><span class="mono">06</span>Reporting and AI operations</button></li>
+          </ol>
+        </div>
+        <div class="xj-card" data-j="0" aria-live="polite">
+          <div class="xj-glow" aria-hidden="true"></div>
+          <div class="xj-c">
+            <p class="mono xj-tag">01 · Checkout</p>
+            <h3 class="xj-t">Branded checkout</h3>
+            <p class="xj-d">Hosted pages, embedded fields or your own UI, on your domain, in your colours.</p>
+            <div class="xj-chips mono"><span>Hosted</span><span>Embedded</span><span>API</span></div>
+            <a class="xj-a" href="/white-label-gateway">White-label gateway →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREAK A PROCESSOR -->
+  <section id="routing" class="wrap xr" aria-labelledby="xr-h">
+    <div class="xr-in rv">
+      <div class="xr-l">
+        <p class="mono xk">Payment orchestration</p>
+        <h2 id="xr-h" class="xh">Go on.<br><span>Break a processor.</span></h2>
+        <p class="xp">When a processor goes down, routing rules move traffic to a backup automatically. Flip the switch and watch the stream reroute.</p>
+        <button type="button" class="xr-sw" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>Simulate an outage on Processor A</span></button>
+        <div class="xr-stats">
+          <div><p>Payments sent</p><b class="mono" data-r="sent">0</b></div>
+          <div><p>Rerouted</p><b class="mono xr-blue" data-r="re">0</b></div>
+          <div><p>Failed</p><b class="mono">0</b></div>
+        </div>
+        <p class="mono xr-note">Simulation · illustrative traffic</p>
+      </div>
+      <div class="xr-map" data-out="0">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path class="base" d="M120 210 H250"></path>
+          <path class="pa" d="M390 210 C450 210 440 100 510 100"></path>
+          <path class="base" d="M390 210 H510"></path>
+          <path class="pk" d="M390 210 C450 210 440 320 510 320"></path>
+          <circle class="xd" r="5" style="--k: 0"></circle><circle class="xd" r="5" style="--k: 1"></circle><circle class="xd" r="5" style="--k: 2"></circle>
+          <circle class="xd" r="5" style="--k: 3"></circle><circle class="xd" r="5" style="--k: 4"></circle><circle class="xd" r="5" style="--k: 5"></circle>
+        </svg>
+        <span class="xr-n n-co">Checkout</span>
+        <span class="xr-n n-ru">Routing rules</span>
+        <span class="xr-n n-a">Processor A</span>
+        <span class="xr-n n-b">Processor B</span>
+        <span class="xr-n n-k">Backup</span>
+      </div>
+    </div>
+  </section>
+
   <section data-dc-tpl="342" id="who" class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 60px;">
     <div data-dc-tpl="343" class="rv" style="max-width: 760px; margin-bottom: 40px;">
       <p data-dc-tpl="344" class="mono" style="margin: 0px 0px 20px; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(159, 179, 217);">Who it's for</p>
@@ -260,20 +400,21 @@
         <p data-dc-tpl="376" style="margin: 24px 0px 32px; color: rgb(182, 192, 212); font-size: 17px; line-height: 1.6; max-width: 440px;">One API for every processor. The result always comes from the payment provider, through a signed webhook or a status check, never from the customer's browser.</p>
         <a data-dc-tpl="377" class="btn btn-g" href="/developers">Read the docs <span data-dc-tpl="378" class="arr" aria-hidden="true">→</span></a>
       </div>
-      <div data-dc-tpl="379" class="rv" style="border-radius: 24px; background: rgb(15, 23, 41); border: 1px solid rgba(244, 247, 252, 0.1); overflow: hidden;">
-        <div data-dc-tpl="380" style="display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid rgba(244, 247, 252, 0.08);">
-          <span data-dc-tpl="381" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: rgb(42, 53, 80);"></span><span data-dc-tpl="382" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: rgb(42, 53, 80);"></span><span data-dc-tpl="383" aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: rgb(42, 53, 80);"></span>
-          <span data-dc-tpl="384" class="mono" style="margin-left: 8px; font-size: 12px; color: rgb(154, 167, 189);">POST /v1/payments · example</span>
+      <div class="rv xc">
+        <div class="xc-win">
+          <div class="xc-bar">
+            <div class="xc-tabs" role="group" aria-label="Language">
+              <button type="button" class="mono" data-l="0" aria-pressed="true">cURL</button>
+              <button type="button" class="mono" data-l="1" aria-pressed="false">Node</button>
+              <button type="button" class="mono" data-l="2" aria-pressed="false">Python</button>
+            </div>
+            <button type="button" class="mono xc-re">Replay ↻</button>
+            <span class="mono xc-env">sandbox · example</span>
+          </div>
+          <pre class="mono xc-code" aria-label="Example request"><span class="xc-t"></span><span class="xc-cur" aria-hidden="true">▍</span></pre>
+          <pre class="mono xc-resp"></pre>
         </div>
-        <div data-dc-tpl="385" class="mono" style="margin: 0px; padding: 24px; font-size: 14px; line-height: 1.75; color: rgb(182, 192, 212); overflow-x: auto;">
-          <span data-dc-tpl="386" style="display: block; white-space: pre;">curl https://api.example/v1/payments \</span>
-          <span data-dc-tpl="387" style="display: block; white-space: pre;">  -H <span data-dc-tpl="388" style="color: rgb(61, 220, 151);">"Authorization: Bearer sk_test_..."</span> \</span>
-          <span data-dc-tpl="389" style="display: block; white-space: pre;">  -d amount=<span data-dc-tpl="390" style="color: rgb(230, 194, 122);">4900</span> \</span>
-          <span data-dc-tpl="391" style="display: block; white-space: pre;">  -d currency=<span data-dc-tpl="392" style="color: rgb(61, 220, 151);">"USD"</span> \</span>
-          <span data-dc-tpl="393" style="display: block; white-space: pre;">  -d method=<span data-dc-tpl="394" style="color: rgb(61, 220, 151);">"card"</span> <span data-dc-tpl="395" class="caret" aria-hidden="true"></span></span>
-          <span data-dc-tpl="396" style="display: block; white-space: pre; margin-top: 20px; color: rgb(127, 140, 166);"># webhook, signed</span>
-          <span data-dc-tpl="397" style="display: block; white-space: pre;"><span data-dc-tpl="398" style="color: rgb(110, 155, 255);">payment.succeeded</span>  status=<span data-dc-tpl="399" style="color: rgb(61, 220, 151);">"paid"</span></span>
-        </div>
+        <div class="xc-hook" aria-hidden="true"><i></i><span><b>Webhook received</b><br><span class="mono">payment.captured · signature valid</span></span></div>
       </div>
     </div>
   </section>
@@ -412,7 +553,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=hero3a">
+<link rel="stylesheet" href="home.css?v=x5">
 </helmet>
 <dc-import name="SiteNav" current="" page="/" hint-size="100%,72px"></dc-import>
 <main class="aqh">
@@ -505,6 +646,49 @@
 <a href="/payment-orchestration"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h9l9-10h9M15 20l9 10h9"/><circle cx="6" cy="20" r="3"/><circle cx="34" cy="10" r="3"/><circle cx="34" cy="30" r="3"/><circle class="route-dot" cx="6" cy="20" r="2"/></svg><strong>Connect multiple processors</strong><span>Explore routing and payment orchestration.</span></a>
 <a href="/merchant-services"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="33" height="24" rx="4"/><path d="M3 15h33M9 25h6"/><path class="paid-check" d="m21 24 4 4 6-8"/></svg><strong>Accept merchant payments</strong><span>Explore merchant services for your business.</span></a>
 </div></section><!-- end services -->
+  <!-- BRAND CONFIGURATOR -->
+  <section id="brand" class="wrap xb" aria-labelledby="xb-h">
+    <div class="xb-in rv">
+      <div class="xb-l">
+        <p class="mono xk">White-label, live</p>
+        <h2 id="xb-h" class="xh">Put your name on it.<br><span>Watch it change.</span></h2>
+        <p class="xp">Type a company name and pick a colour. The checkout, portal and receipt switch to that brand, the way your merchants would see them.</p>
+        <label class="xb-lab" for="xb-name">Your company name</label>
+        <input id="xb-name" class="xb-in-name" type="text" autocomplete="off" placeholder="Your brand">
+        <p class="xb-lab" id="xb-col">Brand colour</p>
+        <div class="xb-sw" role="group" aria-labelledby="xb-col">
+          <button type="button" aria-label="Blue" aria-pressed="true" data-c="#3B5BDB" style="--c: #3B5BDB"></button>
+          <button type="button" aria-label="Green" aria-pressed="false" data-c="#0F8A6A" style="--c: #0F8A6A"></button>
+          <button type="button" aria-label="Orange" aria-pressed="false" data-c="#D9480F" style="--c: #D9480F"></button>
+          <button type="button" aria-label="Violet" aria-pressed="false" data-c="#7C3AED" style="--c: #7C3AED"></button>
+          <button type="button" aria-label="Ink" aria-pressed="false" data-c="#111827" style="--c: #111827"></button>
+          <button type="button" aria-label="Gold" aria-pressed="false" data-c="#E6C27A" style="--c: #E6C27A"></button>
+        </div>
+        <a class="btn btn-p xb-go" href="/apply-white-label">Apply for white-label <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <div class="xb-r" style="--bc: #3B5BDB; --bi: #FFFFFF">
+        <div class="xb-card xb-co">
+          <p class="mono xb-tag">Checkout · example</p>
+          <div class="xb-id"><span class="xb-logo" data-b="init">N</span><b data-b="name">Northwind Pay</b></div>
+          <p class="xb-mute">Amount to pay</p>
+          <p class="xb-amt">$250.00</p>
+          <div class="xb-row on"><span>Card</span><span class="mono">•••• 4242</span></div>
+          <div class="xb-row"><span>UPI</span><span class="mono">pay@bank</span></div>
+          <div class="xb-pay">Pay $250.00</div>
+          <p class="xb-dom mono">pay.<span data-b="slug">northwindpay</span>.com</p>
+        </div>
+        <div class="xb-card xb-po">
+          <div class="xb-poh"><span><i></i><b data-b="name">Northwind Pay</b> Portal</span><span class="mono">Sample</span></div>
+          <div class="xb-pog"><div><p>Merchants</p><b>Your list</b></div><div><p>Payouts</p><b>Scheduled</b></div></div>
+          <div class="xb-bar"><i></i></div>
+        </div>
+        <div class="xb-card xb-re">
+          <p class="mono xb-tag">Receipt email · example</p>
+          <div class="xb-mail"><div class="xb-mh" data-b="name">Northwind Pay</div><div class="xb-mb">Thanks, your payment of <b>$250.00</b> was successful.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
 <section id="live-demo" class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 20px">
     <div class="dband rv">
       <span class="dband-glow" aria-hidden="true"></span>
@@ -524,6 +708,39 @@
   </section>
 
   <!-- PLATFORM BENTO -->
+  <!-- PORTAL TOUR -->
+  <section id="portal-tour" class="wrap xt" aria-labelledby="xt-h">
+    <div class="xt-head rv">
+      <div><p class="mono xk">The portal</p><h2 id="xt-h" class="xh">Tap a glowing point<br><span>to look closer.</span></h2></div>
+    </div>
+    <div class="xt-body rv">
+      <div class="xt-win">
+        <div class="xt-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono">portal · demo · sample data</span></div>
+        <div class="xt-view">
+          <div class="xt-zoom">
+            <div class="xt-side" aria-hidden="true"><b>Your Brand</b><span class="on">Home</span><span>Transactions</span><span>Routing</span><span>Payouts</span><span>Reports</span></div>
+            <div class="xt-main" aria-hidden="true">
+              <div class="xt-g3"><div><p>Captured volume</p><b class="mono">$1,191.90</b></div><div><p>Approval rate</p><b class="mono">83.3%</b></div><div><p>Average ticket</p><b class="mono">$99.32</b></div></div>
+              <div class="xt-box"><p>Routing rules</p><span>UPI → Processor A <em>active</em></span><span>Cards → Processor B <em>active</em></span><span class="m">Backup on timeout</span></div>
+              <div class="xt-g2"><div class="xt-box"><p>Next payout</p><b class="mono">Scheduled</b></div><div class="xt-box"><p>Assistant</p><span>“Why did this payment decline?”</span></div></div>
+            </div>
+          <button type="button" class="xt-dot" data-s="0" style="--x: 28.5%; --y: 4.5%" aria-label="Live numbers"></button>
+          <button type="button" class="xt-dot" data-s="1" style="--x: 28.5%; --y: 22.8%" aria-label="Routing you can read"></button>
+          <button type="button" class="xt-dot" data-s="2" style="--x: 28.5%; --y: 53.5%" aria-label="Payouts"></button>
+          <button type="button" class="xt-dot" data-s="3" style="--x: 63.7%; --y: 53.5%" aria-label="AI assistant"></button>
+          </div>
+        </div>
+      </div>
+      <div class="xt-list">
+        <button type="button" class="xt-card" data-s="0" aria-pressed="false"><b>Live numbers</b><span>Volume, approval rate and average ticket for any period, per merchant or across your portfolio.</span></button>
+        <button type="button" class="xt-card" data-s="1" aria-pressed="false"><b>Routing you can read</b><span>See and change which processor handles each method, with backups on timeout.</span></button>
+        <button type="button" class="xt-card" data-s="2" aria-pressed="false"><b>Payouts</b><span>Scheduled payouts and settlements, reconciled to each payment.</span></button>
+        <button type="button" class="xt-card" data-s="3" aria-pressed="false"><b>AI assistant</b><span>Ask why a payment declined or what changed this week, in plain words.</span></button>
+        <a class="btn btn-g xt-go" href="https://portal.aqpay.services/login" target="_blank" rel="noopener">Open the live demo <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="platform" class="wrap" style="position: relative; padding-top: 140px; padding-bottom: 60px">
     <div class="rv" style="max-width: 760px; margin-bottom: 56px">
       <p class="mono" style="margin: 0 0 20px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #9FB3D9">The platform</p>
@@ -585,6 +802,70 @@
   </section>
 
   <!-- WHO -->
+  <!-- SCROLL JOURNEY -->
+  <section id="journey" class="xj" aria-labelledby="xj-h">
+    <div class="xj-stick">
+      <div class="wrap xj-in">
+        <div class="xj-l">
+          <p class="mono xk">One payment, end to end</p>
+          <h2 id="xj-h" class="xh xh-s">Follow one payment through the platform.</h2>
+          <div class="xj-prog"><span class="mono xj-n">1 / 6</span><div><i></i></div></div>
+          <ol class="xj-steps">
+            <li><button type="button" data-j="0" aria-current="step"><span class="mono">01</span>Branded checkout</button></li>
+            <li><button type="button" data-j="1"><span class="mono">02</span>Tokenisation</button></li>
+            <li><button type="button" data-j="2"><span class="mono">03</span>Smart routing</button></li>
+            <li><button type="button" data-j="3"><span class="mono">04</span>Risk and 3-D Secure</button></li>
+            <li><button type="button" data-j="4"><span class="mono">05</span>Payouts and settlement</button></li>
+            <li><button type="button" data-j="5"><span class="mono">06</span>Reporting and AI operations</button></li>
+          </ol>
+        </div>
+        <div class="xj-card" data-j="0" aria-live="polite">
+          <div class="xj-glow" aria-hidden="true"></div>
+          <div class="xj-c">
+            <p class="mono xj-tag">01 · Checkout</p>
+            <h3 class="xj-t">Branded checkout</h3>
+            <p class="xj-d">Hosted pages, embedded fields or your own UI, on your domain, in your colours.</p>
+            <div class="xj-chips mono"><span>Hosted</span><span>Embedded</span><span>API</span></div>
+            <a class="xj-a" href="/white-label-gateway">White-label gateway →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREAK A PROCESSOR -->
+  <section id="routing" class="wrap xr" aria-labelledby="xr-h">
+    <div class="xr-in rv">
+      <div class="xr-l">
+        <p class="mono xk">Payment orchestration</p>
+        <h2 id="xr-h" class="xh">Go on.<br><span>Break a processor.</span></h2>
+        <p class="xp">When a processor goes down, routing rules move traffic to a backup automatically. Flip the switch and watch the stream reroute.</p>
+        <button type="button" class="xr-sw" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>Simulate an outage on Processor A</span></button>
+        <div class="xr-stats">
+          <div><p>Payments sent</p><b class="mono" data-r="sent">0</b></div>
+          <div><p>Rerouted</p><b class="mono xr-blue" data-r="re">0</b></div>
+          <div><p>Failed</p><b class="mono">0</b></div>
+        </div>
+        <p class="mono xr-note">Simulation · illustrative traffic</p>
+      </div>
+      <div class="xr-map" data-out="0">
+        <svg viewBox="0 0 640 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <path class="base" d="M120 210 H250"></path>
+          <path class="pa" d="M390 210 C450 210 440 100 510 100"></path>
+          <path class="base" d="M390 210 H510"></path>
+          <path class="pk" d="M390 210 C450 210 440 320 510 320"></path>
+          <circle class="xd" r="5" style="--k: 0"></circle><circle class="xd" r="5" style="--k: 1"></circle><circle class="xd" r="5" style="--k: 2"></circle>
+          <circle class="xd" r="5" style="--k: 3"></circle><circle class="xd" r="5" style="--k: 4"></circle><circle class="xd" r="5" style="--k: 5"></circle>
+        </svg>
+        <span class="xr-n n-co">Checkout</span>
+        <span class="xr-n n-ru">Routing rules</span>
+        <span class="xr-n n-a">Processor A</span>
+        <span class="xr-n n-b">Processor B</span>
+        <span class="xr-n n-k">Backup</span>
+      </div>
+    </div>
+  </section>
+
   <section id="who" class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 60px">
     <div class="rv" style="max-width: 760px; margin-bottom: 40px">
       <p class="mono" style="margin: 0 0 20px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #9FB3D9">Who it's for</p>
@@ -608,20 +889,21 @@
         <p style="margin: 24px 0 32px; color: #B6C0D4; font-size: 17px; line-height: 1.6; max-width: 440px">One API for every processor. The result always comes from the payment provider, through a signed webhook or a status check, never from the customer's browser.</p>
         <a class="btn btn-g" href="/developers">Read the docs <span class="arr" aria-hidden="true">→</span></a>
       </div>
-      <div class="rv" style="border-radius: 24px; background: #0F1729; border: 1px solid rgba(244,247,252,.1); overflow: hidden">
-        <div style="display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid rgba(244,247,252,.08)">
-          <span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #2A3550"></span><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #2A3550"></span><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #2A3550"></span>
-          <span class="mono" style="margin-left: 8px; font-size: 12px; color: #9AA7BD">POST /v1/payments · example</span>
+      <div class="rv xc">
+        <div class="xc-win">
+          <div class="xc-bar">
+            <div class="xc-tabs" role="group" aria-label="Language">
+              <button type="button" class="mono" data-l="0" aria-pressed="true">cURL</button>
+              <button type="button" class="mono" data-l="1" aria-pressed="false">Node</button>
+              <button type="button" class="mono" data-l="2" aria-pressed="false">Python</button>
+            </div>
+            <button type="button" class="mono xc-re">Replay ↻</button>
+            <span class="mono xc-env">sandbox · example</span>
+          </div>
+          <pre class="mono xc-code" aria-label="Example request"><span class="xc-t"></span><span class="xc-cur" aria-hidden="true">▍</span></pre>
+          <pre class="mono xc-resp"></pre>
         </div>
-        <div class="mono" style="margin: 0; padding: 24px; font-size: 14px; line-height: 1.75; color: #B6C0D4; overflow-x: auto">
-          <span style="display: block; white-space: pre">curl https://api.example/v1/payments \</span>
-          <span style="display: block; white-space: pre">  -H <span style="color: #3DDC97">"Authorization: Bearer sk_test_..."</span> \</span>
-          <span style="display: block; white-space: pre">  -d amount=<span style="color: #E6C27A">4900</span> \</span>
-          <span style="display: block; white-space: pre">  -d currency=<span style="color: #3DDC97">"USD"</span> \</span>
-          <span style="display: block; white-space: pre">  -d method=<span style="color: #3DDC97">"card"</span> <span class="caret" aria-hidden="true"></span></span>
-          <span style="display: block; white-space: pre; margin-top: 20px; color: #7F8CA6"># webhook, signed</span>
-          <span style="display: block; white-space: pre"><span style="color: #6E9BFF">payment.succeeded</span>  status=<span style="color: #3DDC97">"paid"</span></span>
-        </div>
+        <div class="xc-hook" aria-hidden="true"><i></i><span><b>Webhook received</b><br><span class="mono">payment.captured · signature valid</span></span></div>
       </div>
     </div>
   </section>
@@ -703,7 +985,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  componentDidMount() { import('./home.js?v=hero3a').then(m => { this.dispose = m.init(); }).catch(e => console.warn('home.js?v=hero3a', e)); }
+  componentDidMount() { import('./home.js?v=x5').then(m => { this.dispose = m.init(); }).catch(e => console.warn('home.js?v=x5', e)); }
   componentWillUnmount() { if (this.dispose) this.dispose(); }
   renderVals() { return {}; }
 }
