@@ -35,6 +35,7 @@
     }
     var h = [].find.call(main.querySelectorAll('h2'), function (x) { return /sub-partners/i.test(x.textContent); });
     if (h) tree(h.parentNode);
+    if (hero) { liveTable(hero); servicePath(hero); routeMap(hero); }
     if (fine && !reduce) track(main, hero);
     return true;
   }
@@ -79,6 +80,60 @@
       }
     }
     setTimeout(step, reduce ? 0 : 1400);
+  }
+
+  function liveTable(hero) {
+    var lab = [].find.call(hero.querySelectorAll('span'), function (x) { return /^\s*SAMPLE DATA\s*$/i.test(x.textContent); });
+    var panel = lab && lab.closest('[style*="border-radius: 26px"]'); if (!panel || !/Sample Merchant/.test(panel.textContent)) return;
+    panel.classList.add('pfx-live'); lab.classList.add('pfx-livelab'); lab.textContent = 'Live feed · sample data';
+    var rows = [].slice.call(panel.children).slice(2);
+    var tn = function (st) { return st.querySelector('.sc-interp') || [].filter.call(st.childNodes, function (x) { return x.nodeType === 3 && x.nodeValue.trim(); }).pop(); };
+    rows = rows.filter(function (r) { return r.children[3] && tn(r.children[3]); });
+    var orig = rows.map(function (r) { var st = r.children[3]; return [tn(st).textContent, st.firstElementChild.style.background]; });
+    var NEXT = { 'Pending': ['Authorized', '#6E9BFF'], 'Authorized': ['Captured', '#3DDC97'] };
+    var k = 0, vis = false;
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(panel);
+    setInterval(function () {
+      if (!vis || document.hidden || reduce) return;
+      var r = rows[k % rows.length], st = r.children[3], cur = tn(st).textContent.trim();
+      rows.forEach(function (x) { x.classList.remove('pfx-hot'); }); r.classList.add('pfx-hot');
+      var n = NEXT[cur];
+      if (n) { tn(st).textContent = n[0]; st.firstElementChild.style.background = n[1]; r.classList.remove('pfx-flash'); void r.offsetWidth; r.classList.add('pfx-flash'); }
+      k++;
+      if (k % (rows.length * 3) === 0) rows.forEach(function (x, i) { var t = x.children[3]; tn(t).textContent = orig[i][0]; t.firstElementChild.style.background = orig[i][1]; });
+    }, 1500);
+  }
+
+  function servicePath(hero) {
+    if (!/high-risk/.test(location.pathname)) return;
+    var col = [].find.call(hero.querySelectorAll('[style*="display: grid"]'), function (g) { return g.children.length >= 5 && /consultation/i.test(g.textContent); });
+    if (!col) return;
+    col.classList.add('pfx-path'); var items = [].slice.call(col.children);
+    var step = 0;
+    setInterval(function () { if (document.hidden || reduce) return; if (step > items.length) step = 0; items.forEach(function (x, j) { x.classList.toggle('on', j === step); x.classList.toggle('done', j < step); }); col.style.setProperty('--p', (Math.min(step, items.length - 1) / (items.length - 1) * 100) + '%'); step++; }, 1400);
+  }
+
+  function routeMap(hero) {
+    var svg = [].find.call(hero.querySelectorAll('svg'), function (x) { return /Your API call/.test(x.textContent); }); if (!svg) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    svg.classList.add('pfx-route');
+    var paths = [].slice.call(svg.querySelectorAll('path')), dots = svg.querySelectorAll('circle');
+    paths.forEach(function (p, i) { p.classList.add('rp' + i); });
+    if (dots[0]) dots[0].classList.add('st0'); if (dots[3]) dots[3].classList.add('st3');
+    var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pk');
+    if (!reduce) paths.forEach(function (p, i) {
+      [0, 1].forEach(function (n) {
+        var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '3.5'); c.setAttribute('class', 'k' + i);
+        var m = document.createElementNS(NS, 'animateMotion'); m.setAttribute('dur', (1.8 + i * .2) + 's'); m.setAttribute('begin', (n * .9 + i * .3) + 's'); m.setAttribute('repeatCount', 'indefinite'); m.setAttribute('path', p.getAttribute('d'));
+        c.appendChild(m); g.appendChild(c);
+      });
+      if (i === 3) [0, 1].forEach(function (n) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '3.5'); c.setAttribute('class', 'kx'); var m = document.createElementNS(NS, 'animateMotion'); m.setAttribute('dur', '1.6s'); m.setAttribute('begin', (n * .8 + .4) + 's'); m.setAttribute('repeatCount', 'indefinite'); m.setAttribute('path', p.getAttribute('d')); c.appendChild(m); g.appendChild(c); });
+    });
+    svg.appendChild(g);
+    var t = document.createElementNS(NS, 'text'); t.setAttribute('x', '20'); t.setAttribute('y', '22'); t.setAttribute('class', 'msg'); t.textContent = 'All routes healthy'; svg.appendChild(t);
+    if (reduce) return;
+    var out = false;
+    setInterval(function () { if (document.hidden) return; out = !out; svg.classList.toggle('out', out); t.textContent = out ? 'Acquirer A down · rerouting to backup' : 'All routes healthy'; }, 4200);
   }
 
   function tree(col) {

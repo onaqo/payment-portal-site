@@ -138,3 +138,43 @@ a.pfx-card:hover > :last-child { transform: translateX(4px); transition: transfo
 .pfx-b3:hover { color: #F4F7FC !important; }
 .pfx-b3:hover .pfx-ar { background: #6E9BFF; color: #060A14; }
 @media (max-width: 600px) { .pfx-bg .pfx-b3 { justify-content: center; gap: 10px; } .pfx-bg .pfx-b3::before { display: none; } }
+
+/* merchant services: live payments feed */
+.pfx-live { position: relative; }
+.pfx-live::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60px; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(110,155,255,.10), transparent); animation: pfxScan 4.5s linear infinite; }
+@keyframes pfxScan { from { transform: translateY(40px); } to { transform: translateY(330px); } }
+.pfx-livelab { display: inline-flex; align-items: center; gap: 7px; }
+.pfx-livelab::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3DDC97; animation: pfxPing 1.6s ease-out infinite; }
+@keyframes pfxPing { 0% { box-shadow: 0 0 0 0 rgba(61,220,151,.7); } 100% { box-shadow: 0 0 0 9px rgba(61,220,151,0); } }
+.pfx-live > div { transition: background .5s; }
+.pfx-live > .pfx-hot { background: rgba(110,155,255,.07); }
+.pfx-live > .pfx-flash { animation: pfxFlash 1.2s ease-out; }
+.pfx-live > .pfx-flash > span:last-child > span { box-shadow: 0 0 0 0 currentColor; animation: pfxPing 1s ease-out; }
+@keyframes pfxFlash { 0% { background: rgba(61,220,151,.22); } 100% { background: rgba(110,155,255,.07); } }
+
+/* high-risk: guided path through the services */
+.pfx-path { position: relative; padding-left: 0; }
+.pfx-path::before { content: ""; position: absolute; left: 21px; top: 24px; bottom: 24px; width: 2px; border-radius: 2px; background: rgba(230,194,122,.15); }
+.pfx-path::after { content: ""; position: absolute; left: 21px; top: 24px; width: 2px; height: calc((100% - 48px) * var(--p, 0) / 100); border-radius: 2px; background: linear-gradient(180deg, #E6C27A, #3DDC97); box-shadow: 0 0 10px rgba(230,194,122,.7); transition: height 1.1s cubic-bezier(.16,1,.3,1); }
+.pfx-path > * { position: relative; z-index: 1; transition: border-color .5s, background .5s, transform .5s cubic-bezier(.16,1,.3,1); }
+.pfx-path > * > span:first-child { position: relative; z-index: 2; transition: background .4s, box-shadow .4s, transform .4s; background: #5C5240 !important; }
+.pfx-path > .done > span:first-child { background: #E6C27A !important; }
+.pfx-path > .on { border-color: rgba(230,194,122,.55) !important; background: rgba(230,194,122,.07) !important; transform: translateX(6px); }
+.pfx-path > .on > span:first-child { background: #E6C27A !important; box-shadow: 0 0 0 5px rgba(230,194,122,.18), 0 0 14px #E6C27A; transform: scale(1.3); }
+
+/* orchestration: live routing with failover */
+.pfx-route .pk circle { fill: #3DDC97; filter: drop-shadow(0 0 3px #3DDC97); transition: opacity .4s; }
+.pfx-route .pk .k0 { fill: #6E9BFF; filter: drop-shadow(0 0 3px #6E9BFF); }
+.pfx-route .pk .kx { opacity: 0; fill: #F5B94A; }
+.pfx-route path { transition: stroke .5s, opacity .5s; }
+.pfx-route.out .rp0 { stroke: #FF6B6B; opacity: .35; }
+.pfx-route.out .rp3 { stroke: rgba(245,185,74,.8); }
+.pfx-route.out .pk .k0 { opacity: 0; }
+.pfx-route.out .pk .kx { opacity: 1; }
+.pfx-route .st0, .pfx-route .st3 { transition: fill .4s; }
+.pfx-route.out .st0 { fill: #FF6B6B; }
+.pfx-route.out .st3 { fill: #3DDC97; }
+.pfx-route .msg { font: 500 10px 'Geist Mono', monospace; letter-spacing: 1px; fill: #3DDC97; text-transform: uppercase; }
+.pfx-route.out .msg { fill: #F5B94A; }
+@media (prefers-reduced-motion: reduce) { .pfx-live::after, .pfx-livelab::before { animation: none; } }
+.pfx-hero h1 > span:last-child > span[style*="rgb(230, 194, 122)"] { background-image: linear-gradient(100deg, #E6C27A 20%, #F4F7FC 45%, #F5B94A 60%, #E6C27A 80%); }
