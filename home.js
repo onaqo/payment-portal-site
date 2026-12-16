@@ -27,7 +27,8 @@ export function init() {
   const stopSlides = initSlides(root);
   const stopHero = initHero3(root);
   const stopX = initInteractive(root);
-  return function () { io.disconnect(); stopSlides(); stopHero(); stopX(); };
+  const stopQ = initCta(root);
+  return function () { io.disconnect(); stopSlides(); stopHero(); stopX(); stopQ(); };
 }
 
 function initSlides(root) {
@@ -303,4 +304,33 @@ function initInteractive(root) {
     ac.signal.addEventListener('abort', () => { clearInterval(typer); hk.forEach(clearTimeout); });
   }
   return () => { ac.abort(); timers.forEach(clearInterval); };
+}
+
+function initCta(root) {
+  const card = root.querySelector('#demo .xv');
+  if (!card) return () => {};
+  const ac = new AbortController(), timers = [];
+  const on = (t, n, f) => t && t.addEventListener(n, f, { signal: ac.signal });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = card.querySelector('.xv-stage');
+  const B = [['Northwind Pay', '#3B5BDB'], ['Acme Payments', '#0F8A6A'], ['Orbit Pay', '#7C3AED'], ['Lumen Checkout', '#D9480F'], ['Harbor Pay', '#0E7490']];
+  let i = 0, vis = false;
+  const paint = () => {
+    const [name, c] = B[i];
+    card.style.setProperty('--bc', c);
+    card.querySelectorAll('[data-b="name"]').forEach(e => { e.textContent = name; });
+    card.querySelectorAll('[data-b="init"]').forEach(e => { e.textContent = name[0]; });
+    card.querySelectorAll('[data-b="slug"]').forEach(e => { e.textContent = name.toLowerCase().replace(/[^a-z0-9]+/g, ''); });
+    stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => { vis = e.isIntersecting; }), { threshold: .3 });
+  io.observe(card);
+  if (!reduce) timers.push(setInterval(() => { if (vis && !document.hidden) { i = (i + 1) % B.length; paint(); } }, 2800));
+  if (!reduce && matchMedia('(pointer:fine)').matches) {
+    let raf = 0, mx = .5, my = .5;
+    const apply = () => { raf = 0; card.style.setProperty('--mx', mx.toFixed(3)); card.style.setProperty('--my', my.toFixed(3)); };
+    on(card, 'pointermove', e => { const r = card.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; if (!raf) raf = requestAnimationFrame(apply); });
+    on(card, 'pointerleave', () => { mx = .5; my = .5; if (!raf) raf = requestAnimationFrame(apply); });
+  }
+  return () => { ac.abort(); io.disconnect(); timers.forEach(clearInterval); };
 }

@@ -143,6 +143,20 @@
 @keyframes tppMmB1{to{transform:translate(30%,20%) scale(1.2)}}
 @keyframes tppMmB2{to{transform:translate(-25%,-30%) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.tpp-mm,.tpp-mm *{animation:none!important}}
+.tpp-mm-foot{grid-template-columns:1.25fr 1fr auto!important;gap:8px!important;padding:10px 12px calc(10px + env(safe-area-inset-bottom))!important}
+.tpp-mm-b{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;isolation:isolate;animation:tppMmPop .55s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.25s + var(--k) * .08s);transition:transform .2s}
+.tpp-mm-b:active{transform:scale(.95)}
+.tpp-mm-b i{font-style:normal;display:inline-flex;align-items:center;justify-content:center}
+.tpp-mm-su{color:#060A14!important;background:linear-gradient(110deg,#6E9BFF,#3DDC97,#6E9BFF);background-size:220% 100%;animation:tppMmPop .55s cubic-bezier(.34,1.56,.64,1) .25s both,tppFlow 5s linear infinite;box-shadow:0 10px 28px -10px rgba(61,220,151,.8)}
+.tpp-mm-su::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:tppShine 2.8s ease-in-out infinite;z-index:-1}
+.tpp-mm-su i{width:24px;height:24px;border-radius:50%;background:#060A14;color:#F4F7FC;font-size:12px;animation:tppMmNudge 1.6s ease-in-out infinite}
+.tpp-mm-bd{color:#F4F7FC!important;background:linear-gradient(#0F1729,#0F1729) padding-box,conic-gradient(from var(--tppa,0deg),rgba(244,247,252,.12),#6E9BFF,#3DDC97,#E6C27A,rgba(244,247,252,.12)) border-box;border:1.5px solid transparent;animation:tppMmPop .55s cubic-bezier(.34,1.56,.64,1) .33s both,tppSpin 3.5s linear infinite}
+.tpp-mm-bd::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:tppMmDot 1.8s ease-out infinite}
+.tpp-mm-li{color:#C3CCDB!important;background:rgba(244,247,252,.06);border:1px solid rgba(244,247,252,.14);padding:0 13px}
+.tpp-mm-li i{font-size:12px;color:#6E9BFF}
+@keyframes tppMmPop{from{opacity:0;transform:translateY(18px) scale(.85)}}
+@keyframes tppMmNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes tppMmDot{0%{box-shadow:0 0 0 0 rgba(61,220,151,.6)}100%{box-shadow:0 0 0 8px rgba(61,220,151,0)}}
 @keyframes tppPanel{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 </helmet>
@@ -211,9 +225,9 @@
       <a class="tpp-mm-g tpp-mm-blog" href="/blog" style="--i: 7"><span><b>Blog</b><small>Payments knowledge, plainly written.</small></span><span class="ar" aria-hidden="true">→</span></a>
     </div>
     <div class="tpp-mm-foot">
-      <a class="tpp-signup" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener">Sign up<span class="tpp-su-arr" aria-hidden="true">→</span></a>
-      <a class="tpp-mm-login" href="{{ loginHref }}" target="_blank" rel="noopener">Login</a>
-      <a class="tpp-mm-book" href="/book-a-demo" onClick="{{ toggleMobile }}">Book a guided demo →</a>
+      <a class="tpp-mm-b tpp-mm-su" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener" style="--k: 0"><span>Sign up</span><i aria-hidden="true">→</i></a>
+      <a class="tpp-mm-b tpp-mm-bd" href="/book-a-demo" onClick="{{ toggleMobile }}" style="--k: 1"><span>Book demo</span></a>
+      <a class="tpp-mm-b tpp-mm-li" href="{{ loginHref }}" target="_blank" rel="noopener" style="--k: 2"><span>Login</span><i aria-hidden="true">↗</i></a>
     </div>
   </div>
 </sc-if>
