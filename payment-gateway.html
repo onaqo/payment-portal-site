@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment Gateway: Cards, UPI and Payment Links Through One API | AQ Pay</title>
+<meta name="description" content="One payment gateway for cards, UPI and payment links. Authorise, capture, refund and tokenise through one API, with hosted checkout, signed webhooks and PCI DSS Level 1 infrastructure.">
+<link rel="canonical" href="https://www.aqpay.services/payment-gateway">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#060A14">
+<meta property="og:site_name" content="AQ Pay">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Payment Gateway: Cards, UPI and Payment Links Through One API | AQ Pay">
+<meta property="og:description" content="One payment gateway for cards, UPI and payment links. Authorise, capture, refund and tokenise through one API, with hosted checkout, signed webhooks and PCI DSS Level 1 infrastructure.">
+<meta property="og:url" content="https://www.aqpay.services/payment-gateway">
+<meta property="og:image" content="https://www.aqpay.services/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Payment Gateway: Cards, UPI and Payment Links Through One API | AQ Pay">
+<meta name="twitter:description" content="One payment gateway for cards, UPI and payment links. Authorise, capture, refund and tokenise through one API, with hosted checkout, signed webhooks and PCI DSS Level 1 infrastructure.">
+<meta name="twitter:image" content="https://www.aqpay.services/og-image.jpg">
+<link rel="icon" href="/aq-mark.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="AQ Pay Blog" href="https://www.aqpay.services/blog/rss.xml">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* responsive safety net */
+body{overflow-x:clip}
+img,svg,video{max-width:100%}
+@media (max-width:899px){[style*="grid"]>*{min-width:0}pre{max-width:100%;overflow-x:auto}li[style*="margin: 0px -10px"],li[style*="margin:0 -10px"]{margin:0!important}}
+.hx-swipe{display:none}@media (max-width:899px){.hx-swipe{display:flex;align-items:center;gap:8px;margin-top:20px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F7D93}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#060A14;color:#F4F7FC;font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#6E9BFF;text-decoration:none}a:hover{color:#3DDC97}input,button,select,textarea{font:inherit}button{cursor:pointer}
+::selection{background:#6E9BFF;color:#060A14}
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}[data-reveal].in{opacity:1;transform:none}
+@keyframes tppRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes tppUp{from{transform:translateY(110%)}to{transform:none}}
+@keyframes tppPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes tppFade{from{opacity:0}to{opacity:1}}
+@keyframes tppDash{to{stroke-dashoffset:-48}}
+@media (prefers-reduced-motion:reduce){[data-reveal]{opacity:1;transform:none;transition:none}*{animation-duration:.01ms!important}}
+</style>
+<style>x-dc{display:none!important}#pre ~ #dc-root{display:none}</style>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Payment Gateway: Cards, UPI and Payment Links Through One API | AQ Pay", "description": "One payment gateway for cards, UPI and payment links. Authorise, capture, refund and tokenise through one API, with hosted checkout, signed webhooks and PCI DSS Level 1 infrastructure.", "url": "https://www.aqpay.services/payment-gateway"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.aqpay.services/"}, {"@type": "ListItem", "position": 2, "name": "Payment Gateway", "item": "https://www.aqpay.services/payment-gateway"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Payment gateway", "serviceType": "Payment gateway", "description": "One payment gateway for cards, UPI and payment links. Authorise, capture, refund and tokenise through one API, with hosted checkout, signed webhooks and PCI DSS Level 1 infrastructure.", "provider": {"@type": "Organization", "name": "AQ Pay", "url": "https://www.aqpay.services/"}}</script>
+<link rel="stylesheet" href="/fx.css?v=28e8a3e9">
+<script src="/fx.js?v=a26fa99b" data-fx defer></script>
+<link rel="stylesheet" href="/pagefx.css?v=3">
+<script src="/pagefx.js?v=3" defer></script>
+<script src="/support.js?v=a05343a5"></script>
+</head>
+<body>
+<div id="pre"><div class="sc-host" data-sc-name="payment-gateway"><div class="sc-host" data-sc-name="SiteNav" data-dc-tpl="3"><header data-dc-tpl="5" style="position: sticky; top: 0px; z-index: 60; font-family: Geist, system-ui, sans-serif; color: rgb(244, 247, 252);">
+  <div data-dc-tpl="6" style="backdrop-filter: blur(20px); background: rgba(6, 10, 20, 0.76); border-bottom: 1px solid rgba(255, 255, 255, 0.07);">
+    <div data-dc-tpl="7" style="max-width: 1360px; margin: 0px auto; padding: 0px 24px; height: 72px; display: flex; align-items: center; gap: 28px;">
+      <a data-dc-tpl="8" href="/" aria-label="AQ Pay home" style="display: flex; align-items: center; gap: 12px; color: rgb(244, 247, 252); flex-shrink: 0; text-decoration: none;">
+        <img data-dc-tpl="9" src="/aq-pay-logo.svg" alt="" width="164" height="44" style="display: block; flex: 0 0 auto; width: 164px; height: 44px;">
+      </a>
+      <nav data-dc-tpl="10" aria-label="Main" style="display: flex; flex: 1 1 0%; justify-content: center; gap: 2px;">
+        
+          <button data-dc-tpl="12" class="tpp-navbtn scp0" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Solutions</span><span data-dc-tpl="13" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+        
+          <button data-dc-tpl="12" class="tpp-navbtn scp0" aria-expanded="false" style="background: rgba(255, 255, 255, 0.06); border: 0px; color: rgb(244, 247, 252); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Platform</span><span data-dc-tpl="13" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+        
+          <button data-dc-tpl="12" class="tpp-navbtn scp0" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Industries</span><span data-dc-tpl="13" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+        
+          <button data-dc-tpl="12" class="tpp-navbtn scp0" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Developers</span><span data-dc-tpl="13" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+        
+          <button data-dc-tpl="12" class="tpp-navbtn scp0" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Resources</span><span data-dc-tpl="13" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+        
+          <button data-dc-tpl="12" class="tpp-navbtn scp0" aria-expanded="false" style="background: transparent; border: 0px; color: rgb(174, 185, 204); padding: 10px 14px; border-radius: 999px; font-weight: 600; font-size: 15px; display: flex; align-items: center; gap: 6px; transition: color 0.2s, background 0.2s; cursor: pointer; font-family: inherit;"><span class="sc-interp">Company</span><span data-dc-tpl="13" style="width: 6px; height: 6px; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: rotate(45deg) translateY(-2px); display: inline-block; opacity: 0.7;"></span></button>
+        
+      </nav>
+      <div data-dc-tpl="14" style="display: flex; align-items: center; gap: 10px; margin-left: auto;">
+        <a data-dc-tpl="15" class="tpp-login scp0" href="https://portal.aqpay.services/" target="_blank" rel="noopener" style="display: flex; color: rgb(174, 185, 204); font-weight: 600; font-size: 15px; padding: 10px 14px; text-decoration: none;">Login</a>
+        <a data-dc-tpl="16" class="tpp-signup" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener" style="display: flex;">Sign up<span data-dc-tpl="17" class="tpp-su-arr" aria-hidden="true">→</span></a>
+        <button data-dc-tpl="18" aria-label="Open menu" aria-expanded="false" style="display: none; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: rgb(244, 247, 252); width: 44px; height: 44px; border-radius: 12px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer;">
+          <span data-dc-tpl="19" style="width: 18px; height: 2px; background: currentcolor; display: block;"></span><span data-dc-tpl="20" style="width: 18px; height: 2px; background: currentcolor; display: block;"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  </header></div><main data-dc-tpl="4"><section data-dc-tpl="5" data-screen-label="Hero" style="position: relative; overflow: hidden; padding: clamp(80px, 10vw, 140px) 24px clamp(64px, 8vw, 110px); background: rgb(6, 10, 20);" class="fx-hero">
+  <div data-dc-tpl="6" style="max-width: 1240px; margin: 0px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 56px; align-items: center; position: relative;">
+    <div data-dc-tpl="7">
+      <nav data-dc-tpl="8" aria-label="Breadcrumb" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(111, 125, 147); display: flex; gap: 10px; animation: 0.6s ease 0s 1 normal both running tppFade;"><a data-dc-tpl="9" href="/" style="color: rgb(111, 125, 147);">Home</a><span data-dc-tpl="10">/</span><span data-dc-tpl="11" style="color: rgb(110, 155, 255);">Platform</span></nav>
+      <h1 data-dc-tpl="12" style="font-family: Geist, system-ui, sans-serif; font-weight: 700; font-size: clamp(38px, 5.4vw, 72px); line-height: 1; letter-spacing: -0.035em; margin: 22px 0px; text-wrap: balance;"><span data-dc-tpl="13" style="display: block; overflow: hidden; padding-bottom: 0.1em;"><span data-dc-tpl="14" style="display: block; animation: 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s 1 normal both running tppUp;">One payment gateway.</span></span><span data-dc-tpl="15" style="display: block; overflow: hidden; padding-bottom: 0.1em;"><span data-dc-tpl="16" style="display: block; animation: 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s 1 normal both running tppUp; color: rgb(110, 155, 255);">Every way to get paid.</span></span></h1>
+      <p data-dc-tpl="17" style="animation: 0.9s ease 0.6s 1 normal both running tppRise; font-size: clamp(17px, 1.3vw, 20px); line-height: 1.55; color: rgb(174, 185, 204); max-width: 580px; margin: 0px 0px 32px; text-wrap: pretty;">Accept cards, UPI and payment links through one gateway. Authorise, capture, refund and tokenise through one API, take payments on a hosted checkout or your own fields, and get a signed webhook for every result.</p>
+      <div data-dc-tpl="18" style="animation: 0.9s ease 0.8s 1 normal both running tppRise; display: flex; flex-wrap: wrap; gap: 12px;"><a data-dc-tpl="19" href="/apply" style="background: linear-gradient(110deg, rgb(110, 155, 255), rgb(61, 220, 151)); color: rgb(6, 10, 20); font-weight: 700; padding: 16px 26px; border-radius: 999px; font-size: 16px;" class="fx-btn">Apply for a merchant account</a><a data-dc-tpl="20" href="/api-reference#payments" style="border: 1px solid rgba(255, 255, 255, 0.2); color: rgb(244, 247, 252); font-weight: 600; padding: 15px 24px; border-radius: 999px; font-size: 16px;">Read the payments API</a></div>
+      <div data-dc-tpl="21" style="animation: 0.9s ease 1s 1 normal both running tppRise; margin-top: 16px;"><a data-dc-tpl="22" class="aq-demo" href="https://portal.aqpay.services/login" target="_blank" rel="noopener"><span data-dc-tpl="23" class="pl" aria-hidden="true"><svg data-dc-tpl="24" width="16" height="16" viewBox="0 0 16 16"><path data-dc-tpl="25" d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg></span><span data-dc-tpl="26" class="tx">Try the live demo<small data-dc-tpl="27">No sign-up required</small></span></a></div>
+    </div>
+    <div data-dc-tpl="28" class="pg-demo" aria-label="Example checkout" style="animation: 1s ease 0.9s 1 normal both running tppRise;">
+      <div data-dc-tpl="29" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(174, 185, 204); display: flex; justify-content: space-between;"><span data-dc-tpl="30">One gateway, every method</span><span data-dc-tpl="31" style="color: rgb(61, 220, 151);">Example</span></div>
+      <div data-dc-tpl="32" class="pg-co" style="margin-top: 16px;">
+        <div data-dc-tpl="33" style="display: flex; justify-content: space-between; align-items: baseline;"><span data-dc-tpl="34" style="font-weight: 700;">Northwind Store</span><span data-dc-tpl="35" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em;">$250.00</span></div>
+        <div data-dc-tpl="36" class="pg-tabs"><span data-dc-tpl="37" class="on">Card</span><span data-dc-tpl="38">UPI</span><span data-dc-tpl="39">Payment link</span></div>
+        <div data-dc-tpl="40" class="pg-field"><span data-dc-tpl="41" class="pg-fl">Card number</span><span data-dc-tpl="42" class="mono pg-fv">•••• 4242</span></div>
+        <div data-dc-tpl="43" class="pg-pay">Pay $250.00</div>
+      </div>
+      <div data-dc-tpl="44" class="pg-life"><span data-dc-tpl="45">authorized</span><span data-dc-tpl="46">captured</span><span data-dc-tpl="47">refunded</span></div>
+      <div data-dc-tpl="48" class="pg-hook"><b data-dc-tpl="49">webhook</b> · waiting for payment</div>
+      <div data-dc-tpl="50" class="pg-note">Illustrative flow · sandbox data</div>
+    </div>
+  </div></section><section data-dc-tpl="51" id="payments" data-screen-label="Payment lifecycle" style="padding: clamp(64px, 8vw, 110px) 24px;">
+  <div data-dc-tpl="52" style="max-width: 1240px; margin: 0px auto;">
+    <div data-dc-tpl="53" data-reveal="" style="max-width: 720px;" class="fx-seen"><div data-dc-tpl="54" class="pg-eye" style="letter-spacing: 0.18em;">Payment lifecycle</div><h2 data-dc-tpl="55" class="pg-h2">Every step of a payment through one API.</h2><p data-dc-tpl="56" class="pg-lead">The result of a payment always comes from the provider, through a signed webhook or a status check, never from the customer's browser.</p></div>
+    <div data-dc-tpl="57" data-reveal="" class="pg-grid fx-seen fx-stagger" style="display: grid;">
+      <div data-dc-tpl="58" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; --i: 0;" class="fx-card"><span data-dc-tpl="59" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 12px; color: rgb(61, 220, 151);">01</span><span data-dc-tpl="60" style="font-weight: 700; font-size: 19px;">Authorise</span><span data-dc-tpl="61" style="color: rgb(174, 185, 204); line-height: 1.55; font-size: 15px;">Create a payment and reserve the funds. If 3-D Secure is needed, the response says so and gives you a redirect.</span></div>
+      <div data-dc-tpl="62" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; --i: 1;" class="fx-card"><span data-dc-tpl="63" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 12px; color: rgb(61, 220, 151);">02</span><span data-dc-tpl="64" style="font-weight: 700; font-size: 19px;">Capture</span><span data-dc-tpl="65" style="color: rgb(174, 185, 204); line-height: 1.55; font-size: 15px;">Capture in full straight away, or later when you ship, so you only take the money you've earned.</span></div>
+      <div data-dc-tpl="66" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; --i: 2;" class="fx-card"><span data-dc-tpl="67" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 12px; color: rgb(61, 220, 151);">03</span><span data-dc-tpl="68" style="font-weight: 700; font-size: 19px;">Refund</span><span data-dc-tpl="69" style="color: rgb(174, 185, 204); line-height: 1.55; font-size: 15px;">Refund all or part of a captured payment from the API or the portal, with every refund linked to its payment.</span></div>
+      <div data-dc-tpl="70" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; --i: 3;" class="fx-card"><span data-dc-tpl="71" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 12px; color: rgb(61, 220, 151);">04</span><span data-dc-tpl="72" style="font-weight: 700; font-size: 19px;">Notify</span><span data-dc-tpl="73" style="color: rgb(174, 185, 204); line-height: 1.55; font-size: 15px;">A signed webhook tells your system about each change: authorised, captured, refunded, failed or needing action.</span></div>
+    </div>
+  </div></section><section data-dc-tpl="74" id="methods" data-screen-label="Payment methods" style="padding: 0px 24px clamp(64px, 8vw, 110px);">
+  <div data-dc-tpl="75" class="pg-two" style="max-width: 1240px; margin: 0px auto;">
+    <div data-dc-tpl="76" data-reveal="" class="fx-seen"><div data-dc-tpl="77" class="pg-eye" style="letter-spacing: 0.18em;">Payment methods</div><h2 data-dc-tpl="78" class="pg-h2">Cards, UPI and payment links.</h2><p data-dc-tpl="79" class="pg-lead">Offer the methods your customers expect from one integration. Methods are connected through the processors on your account, and you can route each one by rule.</p><p data-dc-tpl="80" class="pg-lead" style="margin-top: 16px;">Connected processors today: Stripe for cards, Razorpay for UPI, and a sandbox simulator for testing.</p></div>
+    <div data-dc-tpl="81" data-reveal="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px;" class="fx-seen fx-stagger">
+      <div data-dc-tpl="82" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 22px; --i: 0;" class="fx-card"><div data-dc-tpl="83" style="font-weight: 700; font-size: 17px;">Cards</div><div data-dc-tpl="84" style="color: rgb(174, 185, 204); font-size: 14px; line-height: 1.5; margin-top: 6px;">Credit and debit cards, with tokens for repeat payments.</div></div>
+      <div data-dc-tpl="85" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 22px; --i: 1;" class="fx-card"><div data-dc-tpl="86" style="font-weight: 700; font-size: 17px;">UPI Intent</div><div data-dc-tpl="87" style="color: rgb(174, 185, 204); font-size: 14px; line-height: 1.5; margin-top: 6px;">Opens the customer's UPI app on their phone to approve.</div></div>
+      <div data-dc-tpl="88" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 22px; --i: 2;" class="fx-card"><div data-dc-tpl="89" style="font-weight: 700; font-size: 17px;">UPI QR</div><div data-dc-tpl="90" style="color: rgb(174, 185, 204); font-size: 14px; line-height: 1.5; margin-top: 6px;">A QR code to scan and pay from any UPI app.</div></div>
+      <div data-dc-tpl="91" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 22px; --i: 3;" class="fx-card"><div data-dc-tpl="92" style="font-weight: 700; font-size: 17px;">Payment links</div><div data-dc-tpl="93" style="color: rgb(174, 185, 204); font-size: 14px; line-height: 1.5; margin-top: 6px;">Send a link by email or chat and get paid without a website.</div></div>
+    </div>
+  </div></section><section data-dc-tpl="94" id="checkout" data-screen-label="Checkout" style="padding: 0px 24px clamp(64px, 8vw, 110px);">
+  <div data-dc-tpl="95" style="max-width: 1240px; margin: 0px auto;">
+    <div data-dc-tpl="96" data-reveal="" style="max-width: 720px;" class="fx-seen"><div data-dc-tpl="97" class="pg-eye" style="letter-spacing: 0.18em;">Checkout options</div><h2 data-dc-tpl="98" class="pg-h2">Take payments the way your product works.</h2></div>
+    <div data-dc-tpl="99" data-reveal="" class="pg-grid fx-seen fx-stagger" style="display: grid;">
+      <div data-dc-tpl="100" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 26px; --i: 0;" class="fx-card"><div data-dc-tpl="101" style="font-weight: 700; font-size: 19px;">Hosted checkout</div><div data-dc-tpl="102" style="color: rgb(174, 185, 204); line-height: 1.55; font-size: 15px; margin-top: 10px;">A ready-made payment page on your domain and in your colours. The fastest way to go live.</div></div>
+      <div data-dc-tpl="103" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 26px; --i: 1;" class="fx-card"><div data-dc-tpl="104" style="font-weight: 700; font-size: 19px;">Embedded fields</div><div data-dc-tpl="105" style="color: rgb(174, 185, 204); line-height: 1.55; font-size: 15px; margin-top: 10px;">Card fields that sit inside your own page in an isolated frame, so card data never touches your servers.</div></div>
+      <div data-dc-tpl="106" style="background: rgba(19, 29, 54, 0.42); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 22px; padding: 26px; --i: 2;" class="fx-card"><div data-dc-tpl="107" style="font-weight: 700; font-size: 19px;">Server-to-server API</div><div data-dc-tpl="108" style="color: rgb(174, 185, 204); line-height: 1.55; font-size: 15px; margin-top: 10px;">Full control from your backend for platforms and custom flows, using tokens instead of card numbers.</div></div>
+    </div>
+  </div></section><section data-dc-tpl="109" data-pci="" aria-label="PCI DSS compliance" style="padding: 0px 24px; margin: 0px auto 56px; max-width: 1240px; box-sizing: border-box;"><div data-dc-tpl="110" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 28px; padding: 22px 28px; border-radius: 24px; background: linear-gradient(120deg, rgba(110, 155, 255, 0.1), rgba(61, 220, 151, 0.08)); border: 1px solid rgba(61, 220, 151, 0.28); font-family: Geist, system-ui, sans-serif;"><img data-dc-tpl="111" src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="167" height="64" loading="lazy" style="display: block; flex: 0 0 auto; width: 167px; height: 64px;"><div data-dc-tpl="112" style="min-width: 0px; max-width: 640px; line-height: 1.5;"><div data-dc-tpl="113" style="color: rgb(244, 247, 252); font-weight: 600; font-size: 19px; letter-spacing: -0.01em;">PCI DSS Level 1 Service Provider</div><div data-dc-tpl="114" style="color: rgb(174, 185, 204); font-size: 14.5px;">The highest level of PCI DSS validation, on version 4.0.1, confirmed by a Report on Compliance.</div></div></div></section><section data-dc-tpl="115" id="developers" data-screen-label="Developers" style="padding: clamp(48px, 6vw, 90px) 24px clamp(64px, 8vw, 110px);">
+  <div data-dc-tpl="116" class="pg-two" style="max-width: 1240px; margin: 0px auto;">
+    <div data-dc-tpl="117" data-reveal="" class="fx-seen"><div data-dc-tpl="118" class="pg-eye" style="letter-spacing: 0.18em;">Built for developers</div><h2 data-dc-tpl="119" class="pg-h2">Safe to retry. Easy to trust.</h2><p data-dc-tpl="120" class="pg-lead">Send an idempotency key with every payment, so a retry never charges twice. Verify the signature on every webhook, test against a sandbox that simulates providers and declines, then switch keys to go live.</p><div data-dc-tpl="121" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px;"><a data-dc-tpl="122" href="/developers#quick-start" style="background: rgb(61, 220, 151); color: rgb(6, 10, 20); font-weight: 700; padding: 16px 26px; border-radius: 999px; font-size: 16px;" class="fx-btn">Quick start</a><a data-dc-tpl="123" href="/api-reference" style="border: 1px solid rgba(255, 255, 255, 0.2); color: rgb(244, 247, 252); font-weight: 600; padding: 15px 24px; border-radius: 999px; font-size: 16px;">API reference</a></div></div>
+    <div data-dc-tpl="124" data-reveal="" class="pg-code fx-seen"><div data-dc-tpl="125" style="padding: 12px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-family: &quot;Geist Mono&quot;, monospace; font-size: 11.5px; color: rgb(111, 125, 147);">POST /v1/payments · example</div><pre data-dc-tpl="126">POST /v1/payments
+Idempotency-Key: order-8841
+
+{
+  "amount": 12800,
+  "currency": "EUR",
+  "payment_method": { "token": "tok_…" },
+  "capture": "manual"
+}
+
+→ 200 { "id": "pay_…", "status": "authorized" }</pre></div>
+  </div></section><section data-dc-tpl="127" data-screen-label="CTA" style="padding: 0px 24px clamp(64px, 8vw, 110px);">
+  <div data-dc-tpl="128" data-reveal="" style="max-width: 1240px; margin: 0px auto; background: linear-gradient(135deg, rgba(61, 220, 151, 0.14), rgba(110, 155, 255, 0.1)); border: 1px solid rgba(61, 220, 151, 0.3); border-radius: 28px; padding: clamp(32px, 5vw, 64px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px;" class="fx-seen">
+    <div data-dc-tpl="129" style="max-width: 640px;"><h2 data-dc-tpl="130" style="font-family: Geist, system-ui, sans-serif; font-weight: 700; font-size: clamp(28px, 3.6vw, 46px); line-height: 1.05; letter-spacing: -0.03em; margin: 0px 0px 12px;">Start taking payments.</h2><p data-dc-tpl="131" style="color: rgb(174, 185, 204); font-size: 17px; line-height: 1.55; margin: 0px;">Apply for a merchant account, or launch the gateway under your own brand. Eligibility depends on your industry, location and underwriting.</p></div>
+    <div data-dc-tpl="132" style="display: flex; gap: 12px; flex-wrap: wrap;"><a data-dc-tpl="133" href="/apply" style="background: linear-gradient(110deg, rgb(110, 155, 255), rgb(61, 220, 151)); color: rgb(6, 10, 20); font-weight: 700; padding: 16px 26px; border-radius: 999px; font-size: 16px;" class="fx-btn">Apply for an account</a><a data-dc-tpl="134" href="/white-label-gateway" style="border: 1px solid rgba(255, 255, 255, 0.2); color: rgb(244, 247, 252); font-weight: 600; padding: 15px 24px; border-radius: 999px; font-size: 16px;">White-label gateway</a></div>
+  </div></section></main><div class="sc-host" data-sc-name="SiteFooter" data-dc-tpl="135"><footer data-dc-tpl="0" id="legal" style="position: relative; background: rgb(4, 7, 15); font-family: Geist, system-ui, sans-serif; color: rgb(244, 247, 252); overflow: hidden;">
+  <div data-dc-tpl="1" aria-hidden="true" style="position: absolute; left: 0px; right: 0px; top: 0px; height: 1px; background: linear-gradient(90deg, transparent, rgba(110, 155, 255, 0.55) 30%, rgba(61, 220, 151, 0.45) 70%, transparent);"></div>
+  <div data-dc-tpl="2" aria-hidden="true" style="position: absolute; left: -10%; top: -220px; width: 620px; height: 420px; background: radial-gradient(closest-side, rgba(110, 155, 255, 0.08), transparent); pointer-events: none;"></div>
+  <div data-dc-tpl="3" style="position: relative; max-width: 1240px; margin: 0px auto; padding: 72px 24px 32px;">
+
+    <div data-dc-tpl="4" style="display: grid; grid-template-columns: minmax(260px, 1.5fr) repeat(4, minmax(0px, 1fr)); gap: 40px 32px;">
+      <div data-dc-tpl="5" style="grid-column: auto; min-width: 0px; max-width: 380px;">
+        <a data-dc-tpl="6" href="/" aria-label="AQ Pay home" style="display: inline-flex; align-items: center; gap: 12px; color: rgb(244, 247, 252); text-decoration: none;">
+          <img data-dc-tpl="7" src="/aq-pay-logo.svg" alt="" width="164" height="44" style="display: block; flex: 0 0 auto; width: 164px; height: 44px;">
+        </a>
+        <p data-dc-tpl="8" style="color: rgb(174, 185, 204); line-height: 1.6; font-size: 14.5px; margin: 18px 0px 24px;">White-label gateway, orchestration and merchant services infrastructure for PSPs, platforms and merchants.</p>
+        <div data-dc-tpl="9" style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a data-dc-tpl="10" href="/book-a-demo" class="scp2 fx-btn" style="background: rgb(110, 155, 255); color: rgb(6, 10, 20); font-weight: 700; font-size: 14px; padding: 10px 18px; border-radius: 999px; text-decoration: none; transition: background 0.2s;">Book a Demo</a>
+          <a data-dc-tpl="11" href="https://portal.aqpay.services/" target="_blank" rel="noopener" class="scp3" style="border: 1px solid rgba(255, 255, 255, 0.16); color: rgb(244, 247, 252); font-weight: 600; font-size: 14px; padding: 9px 17px; border-radius: 999px; text-decoration: none; transition: border-color 0.2s;">Portal login ↗</a>
+        </div>
+      </div>
+
+      
+        <nav data-dc-tpl="13" aria-label="Solutions" style="min-width: 0px;">
+          <div data-dc-tpl="14" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(110, 155, 255); margin-bottom: 18px;"><span class="sc-interp">Solutions</span></div>
+          <ul data-dc-tpl="15" style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 2px;">
+            <li data-dc-tpl="17"><a data-dc-tpl="18" href="/white-label-gateway" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">White-Label Gateway</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/apply-white-label" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Apply for White-Label</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/merchant-services" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Merchant Services</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/high-risk-processing" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">High-Risk Processing</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/apply" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Apply for an Account</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/payment-orchestration" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Payment Orchestration</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/about#consulting" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Payment Consulting</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/industries" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Industries</span></a></li>
+          </ul>
+        </nav>
+      
+        <nav data-dc-tpl="13" aria-label="Platform" style="min-width: 0px;">
+          <div data-dc-tpl="14" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(110, 155, 255); margin-bottom: 18px;"><span class="sc-interp">Platform</span></div>
+          <ul data-dc-tpl="15" style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 2px;">
+            <li data-dc-tpl="17"><a data-dc-tpl="18" href="/payment-gateway" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Payment Gateway</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/payment-orchestration#routing" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Intelligent Routing</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/payment-orchestration#connectivity" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Gateway Connectivity</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/high-risk-processing#chargebacks" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Risk &amp; Fraud</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/white-label-gateway#operations" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Reconciliation</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/#live-demo" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Live Demo</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/white-label-gateway#infrastructure" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Security</span></a></li>
+          </ul>
+        </nav>
+      
+        <nav data-dc-tpl="13" aria-label="Developers" style="min-width: 0px;">
+          <div data-dc-tpl="14" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(110, 155, 255); margin-bottom: 18px;"><span class="sc-interp">Developers</span></div>
+          <ul data-dc-tpl="15" style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 2px;">
+            <li data-dc-tpl="17"><a data-dc-tpl="18" href="/developers" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Overview</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/developers#quick-start" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Quick Start</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/api-reference" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">API Reference</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/api-reference#webhooks" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Webhooks</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/developers#sandbox" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Sandbox</span></a></li>
+          </ul>
+        </nav>
+      
+        <nav data-dc-tpl="13" aria-label="Company" style="min-width: 0px;">
+          <div data-dc-tpl="14" style="font-family: &quot;Geist Mono&quot;, monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(110, 155, 255); margin-bottom: 18px;"><span class="sc-interp">Company</span></div>
+          <ul data-dc-tpl="15" style="list-style: none; padding: 0px; margin: 0px; display: grid; gap: 2px;">
+            <li data-dc-tpl="17"><a data-dc-tpl="18" href="/about" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">About</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/blog" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Blog</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/faq" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">FAQs</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/partner-program" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Partner Program</span></a></li><li data-dc-tpl="17"><a data-dc-tpl="18" href="/book-a-demo#contact" target="_self" rel="" class="scp0" style="display: inline-block; padding: 6px 0px; color: rgb(174, 185, 204); font-size: 14.5px; line-height: 1.4; text-decoration: none; transition: color 0.2s;"><span class="sc-interp">Contact</span></a></li>
+          </ul>
+        </nav>
+      
+    </div>
+
+    <div data-dc-tpl="19" style="margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08); display: grid; gap: 18px;">
+      <div data-dc-tpl="20" data-pci="" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;"><img data-dc-tpl="21" src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="120" height="46" loading="lazy" style="display: block; flex: 0 0 auto; width: 120px; height: 46px;"><div data-dc-tpl="22" style="min-width: 0px; line-height: 1.5;"><div data-dc-tpl="23" style="color: rgb(244, 247, 252); font-weight: 600; font-size: 14px;">PCI DSS v4.0.1 Level 1 Service Provider</div></div></div><p data-dc-tpl="24" style="color: rgb(111, 125, 147); line-height: 1.6; font-size: 12.5px; margin: 0px; max-width: 880px;">Services are subject to industry eligibility, geographic restrictions, underwriting and partner approval. AQ Pay is a technology provider and does not hold or move client funds unless expressly stated in a service agreement.</p>
+      <div data-dc-tpl="25" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; font-size: 13px; color: rgb(111, 125, 147);">
+        <span data-dc-tpl="26">© 2026 AQ Pay LLC. Registered in Nevis. All rights reserved.</span>
+        <span data-dc-tpl="27" style="display: flex; gap: 20px; flex-wrap: wrap;">
+          <a data-dc-tpl="29" href="/privacy" class="scp0" style="display: inline-block; padding: 8px 0px; color: rgb(174, 185, 204); text-decoration: none;"><span class="sc-interp">Privacy</span></a><a data-dc-tpl="29" href="/terms" class="scp0" style="display: inline-block; padding: 8px 0px; color: rgb(174, 185, 204); text-decoration: none;"><span class="sc-interp">Terms</span></a><a data-dc-tpl="29" href="/cookies" class="scp0" style="display: inline-block; padding: 8px 0px; color: rgb(174, 185, 204); text-decoration: none;"><span class="sc-interp">Cookies</span></a><a data-dc-tpl="29" href="/acceptable-use" class="scp0" style="display: inline-block; padding: 8px 0px; color: rgb(174, 185, 204); text-decoration: none;"><span class="sc-interp">Acceptable use</span></a><a data-dc-tpl="29" href="/licences" class="scp0" style="display: inline-block; padding: 8px 0px; color: rgb(174, 185, 204); text-decoration: none;"><span class="sc-interp">Licences</span></a>
+        </span>
+      </div>
+    </div>
+
+  </div></footer></div></div></div>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+.pg-eye{font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#6E9BFF}
+.pg-h2{font-family:'Geist',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,3.8vw,50px);line-height:1.06;letter-spacing:-.025em;margin:16px 0 18px;text-wrap:balance}
+.pg-lead{font-size:17px;line-height:1.55;color:#AEB9CC;margin:0;max-width:640px;text-wrap:pretty}
+.pg-demo{position:relative;background:rgba(19,29,54,.45);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:26px;backdrop-filter:blur(14px);font-size:14px}
+.pg-co{background:#FFFFFF;color:#0B1220;border-radius:18px;padding:20px;box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.pg-tabs{display:flex;gap:6px;margin-top:14px}
+.pg-tabs span{flex:1;text-align:center;padding:9px 6px;border-radius:10px;border:1px solid #E4E8EF;color:#55617A;font-weight:600;font-size:13px;transition:all .4s}
+.pg-tabs span.on{border-color:#3B5BDB;background:rgba(59,91,219,.08);color:#0B1220}
+.pg-field{margin-top:12px;padding:13px 14px;border-radius:12px;border:1.5px solid #3B5BDB;display:flex;justify-content:space-between;font-size:14px;min-height:48px;align-items:center}
+.pg-field .mono{font-family:'Geist Mono',monospace;color:#55617A;font-size:13px}
+.pg-pay{margin-top:14px;padding:14px;border-radius:12px;background:#3B5BDB;color:#fff;text-align:center;font-weight:700;transition:background .4s}
+.pg-pay.ok{background:#0F8A6A}
+.pg-life{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.pg-life span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.12);font-family:'Geist Mono',monospace;font-size:11.5px;color:#6F7D93;transition:all .45s}
+.pg-life span::before{content:"";width:7px;height:7px;border-radius:50%;background:#3A445C;transition:background .45s,box-shadow .45s}
+.pg-life span.on{color:#F4F7FC;border-color:rgba(61,220,151,.45);background:rgba(61,220,151,.08)}
+.pg-life span.on::before{background:#3DDC97;box-shadow:0 0 8px #3DDC97}
+.pg-hook{margin-top:12px;font-family:'Geist Mono',monospace;font-size:12px;color:#AEB9CC;min-height:18px}
+.pg-hook b{color:#6E9BFF;font-weight:500}
+.pg-note{margin-top:10px;font-family:'Geist Mono',monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6F7D93}
+.pg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:44px}
+.pg-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px;align-items:center}
+.pg-code{background:#080D19;border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden}
+.pg-code pre{margin:0;padding:22px;font-family:'Geist Mono',monospace;font-size:13px;line-height:1.7;color:#D6DEEA;overflow-x:auto}
+@media (prefers-reduced-motion:reduce){.pg-tabs span,.pg-life span,.pg-pay{transition:none}}
+</style>
+</helmet>
+<dc-import name="SiteNav" current="platform" page="/payment-gateway" hint-size="100%,72px"></dc-import>
+<main>
+<section data-screen-label="Hero" style="position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 24px clamp(64px,8vw,110px);background:#060A14">
+  <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:56px;align-items:center;position:relative">
+    <div>
+      <nav aria-label="Breadcrumb" style="font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6F7D93;display:flex;gap:10px;animation:tppFade .6s both"><a href="/" style="color:#6F7D93">Home</a><span>/</span><span style="color:#6E9BFF">Platform</span></nav>
+      <h1 style="font-family:'Geist',system-ui,sans-serif;font-weight:700;font-size:clamp(38px,5.4vw,72px);line-height:1;letter-spacing:-.035em;margin:22px 0 22px;text-wrap:balance"><span style="display:block;overflow:hidden;padding-bottom:.1em"><span style="display:block;animation:tppUp .9s .15s cubic-bezier(.2,.8,.2,1) both">One payment gateway.</span></span><span style="display:block;overflow:hidden;padding-bottom:.1em"><span style="display:block;animation:tppUp .9s .3s cubic-bezier(.2,.8,.2,1) both;color:#6E9BFF">Every way to get paid.</span></span></h1>
+      <p style="animation:tppRise .9s .6s both;font-size:clamp(17px,1.3vw,20px);line-height:1.55;color:#AEB9CC;max-width:580px;margin:0 0 32px;text-wrap:pretty">Accept cards, UPI and payment links through one gateway. Authorise, capture, refund and tokenise through one API, take payments on a hosted checkout or your own fields, and get a signed webhook for every result.</p>
+      <div style="animation:tppRise .9s .8s both;display:flex;flex-wrap:wrap;gap:12px"><a href="/apply" style="background:linear-gradient(110deg,#6E9BFF,#3DDC97);color:#060A14;font-weight:700;padding:16px 26px;border-radius:999px;font-size:16px">Apply for a merchant account</a><a href="/api-reference#payments" style="border:1px solid rgba(255,255,255,.2);color:#F4F7FC;font-weight:600;padding:15px 24px;border-radius:999px;font-size:16px">Read the payments API</a></div>
+      <div style="animation:tppRise .9s 1s both;margin-top:16px"><a class="aq-demo" href="https://portal.aqpay.services/login" target="_blank" rel="noopener"><span class="pl" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg></span><span class="tx">Try the live demo<small>No sign-up required</small></span></a></div>
+    </div>
+    <div class="pg-demo" style="animation:tppRise 1s .9s both" aria-label="Example checkout">
+      <div style="font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#AEB9CC;display:flex;justify-content:space-between"><span>One gateway, every method</span><span style="color:#3DDC97">Example</span></div>
+      <div class="pg-co" style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-weight:700">Northwind Store</span><span style="font-size:24px;font-weight:700;letter-spacing:-.02em">$250.00</span></div>
+        <div class="pg-tabs"><span class="on">Card</span><span>UPI</span><span>Payment link</span></div>
+        <div class="pg-field"><span class="pg-fl">Card number</span><span class="mono pg-fv">•••• 4242</span></div>
+        <div class="pg-pay">Pay $250.00</div>
+      </div>
+      <div class="pg-life"><span>authorized</span><span>captured</span><span>refunded</span></div>
+      <div class="pg-hook"><b>webhook</b> · waiting for payment</div>
+      <div class="pg-note">Illustrative flow · sandbox data</div>
+    </div>
+  </div>
+</section>
+
+<section id="payments" data-screen-label="Payment lifecycle" style="padding:clamp(64px,8vw,110px) 24px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="max-width:720px"><div class="pg-eye" style="letter-spacing:.18em">Payment lifecycle</div><h2 class="pg-h2">Every step of a payment through one API.</h2><p class="pg-lead">The result of a payment always comes from the provider, through a signed webhook or a status check, never from the customer's browser.</p></div>
+    <div data-reveal class="pg-grid" style="display:grid">
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#3DDC97">01</span><span style="font-weight:700;font-size:19px">Authorise</span><span style="color:#AEB9CC;line-height:1.55;font-size:15px">Create a payment and reserve the funds. If 3-D Secure is needed, the response says so and gives you a redirect.</span></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#3DDC97">02</span><span style="font-weight:700;font-size:19px">Capture</span><span style="color:#AEB9CC;line-height:1.55;font-size:15px">Capture in full straight away, or later when you ship, so you only take the money you've earned.</span></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#3DDC97">03</span><span style="font-weight:700;font-size:19px">Refund</span><span style="color:#AEB9CC;line-height:1.55;font-size:15px">Refund all or part of a captured payment from the API or the portal, with every refund linked to its payment.</span></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Geist Mono',monospace;font-size:12px;color:#3DDC97">04</span><span style="font-weight:700;font-size:19px">Notify</span><span style="color:#AEB9CC;line-height:1.55;font-size:15px">A signed webhook tells your system about each change: authorised, captured, refunded, failed or needing action.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="methods" data-screen-label="Payment methods" style="padding:0 24px clamp(64px,8vw,110px)">
+  <div style="max-width:1240px;margin:0 auto" class="pg-two">
+    <div data-reveal><div class="pg-eye" style="letter-spacing:.18em">Payment methods</div><h2 class="pg-h2">Cards, UPI and payment links.</h2><p class="pg-lead">Offer the methods your customers expect from one integration. Methods are connected through the processors on your account, and you can route each one by rule.</p><p class="pg-lead" style="margin-top:16px">Connected processors today: Stripe for cards, Razorpay for UPI, and a sandbox simulator for testing.</p></div>
+    <div data-reveal style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px">
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px"><div style="font-weight:700;font-size:17px">Cards</div><div style="color:#AEB9CC;font-size:14px;line-height:1.5;margin-top:6px">Credit and debit cards, with tokens for repeat payments.</div></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px"><div style="font-weight:700;font-size:17px">UPI Intent</div><div style="color:#AEB9CC;font-size:14px;line-height:1.5;margin-top:6px">Opens the customer's UPI app on their phone to approve.</div></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px"><div style="font-weight:700;font-size:17px">UPI QR</div><div style="color:#AEB9CC;font-size:14px;line-height:1.5;margin-top:6px">A QR code to scan and pay from any UPI app.</div></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px"><div style="font-weight:700;font-size:17px">Payment links</div><div style="color:#AEB9CC;font-size:14px;line-height:1.5;margin-top:6px">Send a link by email or chat and get paid without a website.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="checkout" data-screen-label="Checkout" style="padding:0 24px clamp(64px,8vw,110px)">
+  <div style="max-width:1240px;margin:0 auto">
+    <div data-reveal style="max-width:720px"><div class="pg-eye" style="letter-spacing:.18em">Checkout options</div><h2 class="pg-h2">Take payments the way your product works.</h2></div>
+    <div data-reveal class="pg-grid" style="display:grid">
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px"><div style="font-weight:700;font-size:19px">Hosted checkout</div><div style="color:#AEB9CC;line-height:1.55;font-size:15px;margin-top:10px">A ready-made payment page on your domain and in your colours. The fastest way to go live.</div></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px"><div style="font-weight:700;font-size:19px">Embedded fields</div><div style="color:#AEB9CC;line-height:1.55;font-size:15px;margin-top:10px">Card fields that sit inside your own page in an isolated frame, so card data never touches your servers.</div></div>
+      <div style="background:rgba(19,29,54,.42);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:26px"><div style="font-weight:700;font-size:19px">Server-to-server API</div><div style="color:#AEB9CC;line-height:1.55;font-size:15px;margin-top:10px">Full control from your backend for platforms and custom flows, using tokens instead of card numbers.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-pci aria-label="PCI DSS compliance" style="padding:0 24px;margin:0 auto 56px;max-width:1240px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 28px;padding:22px 28px;border-radius:24px;background:linear-gradient(120deg,rgba(110,155,255,.10),rgba(61,220,151,.08));border:1px solid rgba(61,220,151,.28);font-family:Geist,system-ui,sans-serif"><img src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="167" height="64" loading="lazy" style="display:block;flex:none;width:167px;height:64px"><div style="min-width:0;max-width:640px;line-height:1.5"><div style="color:#F4F7FC;font-weight:600;font-size:19px;letter-spacing:-.01em">PCI DSS Level 1 Service Provider</div><div style="color:#AEB9CC;font-size:14.5px">The highest level of PCI DSS validation, on version 4.0.1, confirmed by a Report on Compliance.</div></div></div></section>
+
+<section id="developers" data-screen-label="Developers" style="padding:clamp(48px,6vw,90px) 24px clamp(64px,8vw,110px)">
+  <div style="max-width:1240px;margin:0 auto" class="pg-two">
+    <div data-reveal><div class="pg-eye" style="letter-spacing:.18em">Built for developers</div><h2 class="pg-h2">Safe to retry. Easy to trust.</h2><p class="pg-lead">Send an idempotency key with every payment, so a retry never charges twice. Verify the signature on every webhook, test against a sandbox that simulates providers and declines, then switch keys to go live.</p><div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px"><a href="/developers#quick-start" style="background:#3DDC97;color:#060A14;font-weight:700;padding:16px 26px;border-radius:999px;font-size:16px">Quick start</a><a href="/api-reference" style="border:1px solid rgba(255,255,255,.2);color:#F4F7FC;font-weight:600;padding:15px 24px;border-radius:999px;font-size:16px">API reference</a></div></div>
+    <div data-reveal class="pg-code"><div style="padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.08);font-family:'Geist Mono',monospace;font-size:11.5px;color:#6F7D93">POST /v1/payments · example</div><pre>POST /v1/payments
+Idempotency-Key: order-8841
+
+{
+  "amount": 12800,
+  "currency": "EUR",
+  "payment_method": { "token": "tok_…" },
+  "capture": "manual"
+}
+
+→ 200 { "id": "pay_…", "status": "authorized" }</pre></div>
+  </div>
+</section>
+
+<section data-screen-label="CTA" style="padding:0 24px clamp(64px,8vw,110px)">
+  <div data-reveal style="max-width:1240px;margin:0 auto;background:linear-gradient(135deg,rgba(61,220,151,.14),rgba(110,155,255,.1));border:1px solid rgba(61,220,151,.3);border-radius:28px;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px">
+    <div style="max-width:640px"><h2 style="font-family:'Geist',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,3.6vw,46px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px">Start taking payments.</h2><p style="color:#AEB9CC;font-size:17px;line-height:1.55;margin:0">Apply for a merchant account, or launch the gateway under your own brand. Eligibility depends on your industry, location and underwriting.</p></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a href="/apply" style="background:linear-gradient(110deg,#6E9BFF,#3DDC97);color:#060A14;font-weight:700;padding:16px 26px;border-radius:999px;font-size:16px">Apply for an account</a><a href="/white-label-gateway" style="border:1px solid rgba(255,255,255,.2);color:#F4F7FC;font-weight:600;padding:15px 24px;border-radius:999px;font-size:16px">White-label gateway</a></div>
+  </div>
+</section>
+</main>
+<dc-import name="SiteFooter" hint-size="100%,420px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() { this.io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); this.io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' }); document.querySelectorAll('[data-reveal]:not(.in)').forEach(el => this.io.observe(el)); }
+  componentWillUnmount() { this.io?.disconnect(); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -35,7 +35,7 @@
     }
     var h = [].find.call(main.querySelectorAll('h2'), function (x) { return /sub-partners/i.test(x.textContent); });
     if (h) tree(h.parentNode);
-    if (hero) { liveTable(hero); servicePath(hero); routeMap(hero); }
+    if (hero) { liveTable(hero); servicePath(hero); routeMap(hero); gatewayDemo(hero); }
     if (fine && !reduce) track(main, hero);
     return true;
   }
@@ -134,6 +134,24 @@
     if (reduce) return;
     var out = false;
     setInterval(function () { if (document.hidden) return; out = !out; svg.classList.toggle('out', out); t.textContent = out ? 'Acquirer A down · rerouting to backup' : 'All routes healthy'; }, 4200);
+  }
+
+  function gatewayDemo(hero) {
+    var d = hero.querySelector('.pg-demo'); if (!d) return;
+    var tabs = d.querySelectorAll('.pg-tabs span'), fl = d.querySelector('.pg-fl'), fv = d.querySelector('.pg-fv'), pay = d.querySelector('.pg-pay'), life = d.querySelectorAll('.pg-life span'), hook = d.querySelector('.pg-hook');
+    var M = [['Card number', '•••• 4242', 'card'], ['UPI app', 'pay@bank', 'upi'], ['Link sent to', 'customer@example.com', 'link']];
+    var EV = ['payment.authorized', 'payment.captured', 'payment.refunded'];
+    var m = 0, s = -1;
+    var show = function () {
+      tabs.forEach(function (t, i) { t.classList.toggle('on', i === m); });
+      fl.textContent = M[m][0]; fv.textContent = M[m][1];
+      life.forEach(function (l, i) { l.classList.toggle('on', i <= s); });
+      pay.classList.toggle('ok', s >= 0); pay.textContent = s < 0 ? 'Pay $250.00' : s === 2 ? 'Refunded ✓' : 'Paid ✓';
+      hook.innerHTML = s < 0 ? '<b>webhook</b> · waiting for payment' : '<b>webhook</b> · ' + EV[s] + ' · signature valid';
+    };
+    show();
+    if (reduce) return;
+    setInterval(function () { if (document.hidden) return; s++; if (s > 2) { s = -1; m = (m + 1) % M.length; } show(); }, 1600);
   }
 
   function tree(col) {

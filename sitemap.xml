@@ -3,6 +3,7 @@
 <url><loc>https://www.aqpay.services/</loc><priority>1.0</priority></url>
 <url><loc>https://www.aqpay.services/faq</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/white-label-gateway</loc><priority>0.8</priority></url>
+<url><loc>https://www.aqpay.services/payment-gateway</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/payment-orchestration</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/merchant-services</loc><priority>0.8</priority></url>
 <url><loc>https://www.aqpay.services/high-risk-processing</loc><priority>0.8</priority></url>
