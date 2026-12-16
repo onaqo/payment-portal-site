@@ -34,6 +34,49 @@
 @media (prefers-reduced-motion:reduce){.tpp-signup,.tpp-signup::before,.tpp-login{animation:none}}
 .tpp-mlink{transition:background .2s}.tpp-mlink:active{background:rgba(255,255,255,.06)}
 @keyframes tppFade{from{opacity:0}to{opacity:1}}
+.tpp-mm{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;background:#060A14;font-family:'Geist',system-ui,sans-serif;color:#F4F7FC;animation:tppMmIn .35s cubic-bezier(.16,1,.3,1) both;overflow:hidden}
+.tpp-mm *{box-sizing:border-box}
+.tpp-mm a{color:#F4F7FC;text-decoration:none}
+.tpp-mm-aur{position:absolute;inset:-60px;filter:blur(70px);opacity:.55;pointer-events:none}
+.tpp-mm-aur i{position:absolute;border-radius:50%}
+.tpp-mm-aur i:first-child{width:70%;height:40%;left:-10%;top:-5%;background:#2B4FB8;animation:tppMmB1 12s ease-in-out infinite alternate}
+.tpp-mm-aur i:last-child{width:60%;height:35%;right:-10%;bottom:0;background:#0F7A55;animation:tppMmB2 14s ease-in-out infinite alternate}
+.tpp-mm-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;height:72px;flex:none}
+.tpp-mm-x{position:relative;width:44px;height:44px;border-radius:14px;background:rgba(244,247,252,.07);border:1px solid rgba(244,247,252,.14);cursor:pointer;animation:tppMmSpin .5s cubic-bezier(.34,1.56,.64,1) both}
+.tpp-mm-x span,.tpp-mm-x span::after{position:absolute;left:12px;top:20px;width:18px;height:2px;border-radius:2px;background:#F4F7FC;transform:rotate(45deg)}
+.tpp-mm-x span::after{content:"";left:0;top:0;transform:rotate(90deg)}
+.tpp-mm-body{position:relative;flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 16px 20px;display:flex;flex-direction:column;gap:8px}
+.tpp-mm-demo,.tpp-mm-g{animation:tppMmUp .55s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.05s + var(--i,0) * .045s)}
+.tpp-mm-demo{position:relative;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:20px;border:1.5px solid transparent;background:linear-gradient(#0F1729,#0F1729) padding-box,linear-gradient(110deg,#FF8A4C,#E6C27A,#3DDC97,#6E9BFF) border-box;margin-bottom:6px}
+.tpp-mm-demo .pl{flex:none;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FF8A4C,#E6C27A);color:#060A14;display:flex;align-items:center;justify-content:center;animation:tppMmPulse 2s ease-out infinite}
+.tpp-mm-demo b,.tpp-mm-g b{display:block;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.tpp-mm-demo small,.tpp-mm-g small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:#9AA7BD;font-weight:400}
+.tpp-mm-demo .ar,.tpp-mm-blog .ar{margin-left:auto;color:#6E9BFF;font-size:18px}
+.tpp-mm-g{border-radius:20px;background:rgba(15,23,41,.72);border:1px solid rgba(244,247,252,.08);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:border-color .3s,background .3s}
+.tpp-mm-g.on{border-color:rgba(110,155,255,.45);background:rgba(15,23,41,.92)}
+.tpp-mm-gh{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;background:none;border:0;color:#F4F7FC;text-align:left;font:inherit;cursor:pointer;min-height:56px}
+.tpp-mm-gh .chev{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(110,155,255,.12);position:relative;transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .3s}
+.tpp-mm-gh .chev::before{content:"";position:absolute;left:11px;top:9px;width:7px;height:7px;border-right:2px solid #6E9BFF;border-bottom:2px solid #6E9BFF;transform:rotate(45deg)}
+.tpp-mm-g.on .chev{transform:rotate(180deg);background:#6E9BFF}.tpp-mm-g.on .chev::before{border-color:#060A14}
+.tpp-mm-items{display:grid;gap:2px;padding:0 8px 10px}
+.tpp-mm-it{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:14px;min-height:52px;animation:tppMmUp .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--j,0) * .035s);transition:background .2s}
+.tpp-mm-it:active{background:rgba(244,247,252,.06)}
+.tpp-mm-it .ic{flex:none;width:36px;height:36px;border-radius:11px;background:rgba(110,155,255,.1);display:flex;align-items:center;justify-content:center}
+.tpp-mm-it b{display:block;font-size:15px;font-weight:600}
+.tpp-mm-it small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:#8F9CB4}
+.tpp-mm-blog{display:flex;align-items:center;padding:15px 16px}
+.tpp-mm-foot{position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(244,247,252,.08);background:rgba(6,10,20,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:tppMmFoot .5s cubic-bezier(.16,1,.3,1) .15s both}
+.tpp-mm-foot .tpp-signup{margin:0;display:flex;justify-content:center;padding:13px 12px 13px 20px}
+.tpp-mm-login{display:flex;align-items:center;justify-content:center;border:1px solid rgba(244,247,252,.2);border-radius:999px;font-weight:600;padding:13px}
+.tpp-mm-book{grid-column:1/-1;text-align:center;font-size:14px;color:#9AA7BD!important;padding:4px}
+@keyframes tppMmIn{from{opacity:0;clip-path:circle(0 at calc(100% - 42px) 36px)}to{opacity:1;clip-path:circle(150% at calc(100% - 42px) 36px)}}
+@keyframes tppMmUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes tppMmFoot{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@keyframes tppMmSpin{from{transform:rotate(-90deg) scale(.6);opacity:0}}
+@keyframes tppMmPulse{0%{box-shadow:0 0 0 0 rgba(255,138,76,.55)}100%{box-shadow:0 0 0 14px rgba(255,138,76,0)}}
+@keyframes tppMmB1{to{transform:translate(30%,20%) scale(1.2)}}
+@keyframes tppMmB2{to{transform:translate(-25%,-30%) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.tpp-mm,.tpp-mm *{animation:none!important}}
 @keyframes tppPanel{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 </style>
 </helmet>
@@ -79,30 +122,32 @@
   </sc-if>
 </header>
 <sc-if value="{{ mobileOpen }}" hint-placeholder-val="{{ false }}">
-  <div role="dialog" aria-label="Menu" style="position:fixed;inset:0;z-index:90;background:#0F1729;overflow:auto;animation:tppFade .2s ease both;font-family:'Geist',system-ui,sans-serif;color:#F4F7FC">
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;height:72px;border-bottom:1px solid rgba(255,255,255,.08)">
-      <a href="/" aria-label="AQ Pay home"><img src="/aq-pay-logo.svg" alt="" width="164" height="44" style="display:block;flex:none;width:164px;height:44px"></a>
-      <button onClick="{{ toggleMobile }}" aria-label="Close menu" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#F4F7FC;width:44px;height:44px;border-radius:12px;font-size:20px;cursor:pointer">×</button>
+  <div role="dialog" aria-modal="true" aria-label="Menu" class="tpp-mm">
+    <div class="tpp-mm-aur" aria-hidden="true"><i></i><i></i></div>
+    <div class="tpp-mm-top">
+      <a href="/" aria-label="AQ Pay home" onClick="{{ toggleMobile }}"><img src="/aq-pay-logo.svg" alt="" width="150" height="40" style="display:block;width:150px;height:40px"></a>
+      <button onClick="{{ toggleMobile }}" aria-label="Close menu" class="tpp-mm-x"><span aria-hidden="true"></span></button>
     </div>
-    <div style="padding:12px 24px 40px;display:flex;flex-direction:column;gap:4px">
+    <div class="tpp-mm-body">
+      <a class="tpp-mm-demo" href="https://portal.aqpay.services/login" target="_blank" rel="noopener" style="--i: 0"><span class="pl" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg></span><span><b>Try the live demo</b><small>Open the real portal, no sign-up</small></span><span class="ar" aria-hidden="true">→</span></a>
       <sc-for list="{{ navs }}" as="n" hint-placeholder-count="6">
-        <div style="border-bottom:1px solid rgba(255,255,255,.07)">
-          <button onClick="{{ n.toggleMobile }}" aria-expanded="{{ n.mobileOpen }}" style="width:100%;background:none;border:0;color:#F4F7FC;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-family:'Geist',system-ui,sans-serif;font-weight:600;font-size:19px;min-height:44px;cursor:pointer">{{ n.label }}<span style="color:#6E9BFF;font-size:22px;line-height:1">{{ n.mobileSign }}</span></button>
+        <div class="tpp-mm-g {{ n.mCls }}" style="--i: {{ n.mi }}">
+          <button onClick="{{ n.toggleMobile }}" aria-expanded="{{ n.mobileOpen }}" class="tpp-mm-gh"><span><b>{{ n.label }}</b><small>{{ n.tagline }}</small></span><i class="chev" aria-hidden="true"></i></button>
           <sc-if value="{{ n.mobileOpen }}" hint-placeholder-val="{{ false }}">
-            <div style="display:flex;flex-direction:column;gap:2px;padding-bottom:14px">
+            <div class="tpp-mm-items">
               <sc-for list="{{ n.items }}" as="it" hint-placeholder-count="4">
-                <a class="tpp-mlink" href="{{ it.href }}" onClick="{{ toggleMobile }}" style="display:flex;gap:12px;align-items:center;color:#F4F7FC;padding:10px 6px;min-height:48px;border-radius:12px;text-decoration:none"><span style="width:32px;height:32px;border-radius:9px;background:rgba(110,155,255,.08);display:flex;align-items:center;justify-content:center;flex-shrink:0">{{ it.icon }}</span><span style="font-weight:600;font-size:15px">{{ it.t }}</span></a>
+                <a class="tpp-mm-it" href="{{ it.href }}" onClick="{{ toggleMobile }}" style="--j: {{ it.j }}"><span class="ic">{{ it.icon }}</span><span class="tx"><b>{{ it.t }}</b><small>{{ it.d }}</small></span></a>
               </sc-for>
             </div>
           </sc-if>
         </div>
       </sc-for>
-      <a class="tpp-mlink" href="/blog" style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#F4F7FC;font-weight:600;font-size:19px;text-decoration:none">Blog<span style="color:#6E9BFF;font-size:18px">→</span></a>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
-        <a class="tpp-signup" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener" style="display:flex;justify-content:center;padding:15px">Sign up<span class="tpp-su-arr" aria-hidden="true">→</span></a>
-        <a href="/book-a-demo" style="border:1px solid rgba(255,255,255,.18);color:#F4F7FC;font-weight:600;text-align:center;padding:15px;border-radius:999px;text-decoration:none">Book a Demo</a>
-        <a href="{{ loginHref }}" target="_blank" rel="noopener" style="border:1px solid rgba(255,255,255,.18);color:#F4F7FC;font-weight:600;text-align:center;padding:15px;border-radius:999px;text-decoration:none">Login</a>
-      </div>
+      <a class="tpp-mm-g tpp-mm-blog" href="/blog" style="--i: 7"><span><b>Blog</b><small>Payments knowledge, plainly written.</small></span><span class="ar" aria-hidden="true">→</span></a>
+    </div>
+    <div class="tpp-mm-foot">
+      <a class="tpp-signup" href="https://portal.aqpay.services/signup" target="_blank" rel="noopener">Sign up<span class="tpp-su-arr" aria-hidden="true">→</span></a>
+      <a class="tpp-mm-login" href="{{ loginHref }}" target="_blank" rel="noopener">Login</a>
+      <a class="tpp-mm-book" href="/book-a-demo" onClick="{{ toggleMobile }}">Book a guided demo →</a>
     </div>
   </div>
 </sc-if>
@@ -187,7 +232,7 @@ class Component extends DCLogic {
         ['Security', 'Platform controls and attestations.', '/white-label-gateway#infrastructure', 'lock'],
         ['Legal', 'Privacy, terms, cookies and acceptable use.', '/privacy', 'doc']] },
     ];
-    const navs = defs.map(n => ({ ...n, isOpen: s.menu === n.key, color: s.menu === n.key || cur === n.key ? '#F4F7FC' : '#AEB9CC', bg: cur === n.key ? 'rgba(255,255,255,.06)' : 'transparent', open: () => set({ menu: n.key }), toggle: () => set({ menu: s.menu === n.key ? null : n.key }), mobileOpen: s.mobileGroup === n.key, mobileSign: s.mobileGroup === n.key ? '−' : '+', toggleMobile: () => set({ mobileGroup: s.mobileGroup === n.key ? null : n.key }), items: n.items.map(([t, d, href, g]) => ({ t, d, href, icon: this.icon(g), bg: href.split('#')[0] === (this.props.page || '') ? 'rgba(110,155,255,.07)' : 'transparent' })) }));
+    const navs = defs.map((n, ni) => ({ ...n, isOpen: s.menu === n.key, color: s.menu === n.key || cur === n.key ? '#F4F7FC' : '#AEB9CC', bg: cur === n.key ? 'rgba(255,255,255,.06)' : 'transparent', open: () => set({ menu: n.key }), toggle: () => set({ menu: s.menu === n.key ? null : n.key }), mobileOpen: s.mobileGroup === n.key, mobileSign: s.mobileGroup === n.key ? '−' : '+', mi: ni + 1, mCls: s.mobileGroup === n.key ? 'on' : '', toggleMobile: () => set({ mobileGroup: s.mobileGroup === n.key ? null : n.key }), items: n.items.map(([t, d, href, g], j) => ({ t, d, href, j, icon: this.icon(g), bg: href.split('#')[0] === (this.props.page || '') ? 'rgba(110,155,255,.07)' : 'transparent' })) }));
     return { navs, activeMenu: navs.find(n => n.key === s.menu) || navs[0], menuOpen: !!s.menu && !isM, closeMenu: () => set({ menu: null }), mobileOpen: s.mobileOpen, toggleMobile: () => set({ mobileOpen: !s.mobileOpen, menu: null }), desktopDisplay: isM ? 'none' : 'flex', mobileDisplay: isM ? 'flex' : 'none', homeHref: home, loginHref: 'https://portal.aqpay.services/' };
   }
 }

@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=x5">
+<link rel="stylesheet" href="home.css?v=x6">
 <style>x-dc{display:none!important}#pre ~ #dc-root{display:none}</style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://www.aqpay.services/#organization","name":"AQ Pay","url":"https://www.aqpay.services","logo":"https://www.aqpay.services/aq-mark.svg","email":"hello@aqpay.services","description":"White-label payment gateway, payment orchestration and merchant services infrastructure for PSPs, ISOs, platforms and merchants.","contactPoint":[{"@type":"ContactPoint","contactType":"sales","email":"hello@aqpay.services","availableLanguage":["English"]}]}</script>
@@ -100,16 +100,17 @@
     <div class="aq3-in">
       <p class="aq3-eye mono aq3-w">White-label payment gateway<span class="aq3-x"> · Merchant accounts</span></p>
       <div class="aq3-tabs aq3-w" role="tablist" aria-label="Who are you?">
-        <span class="aq3-iam">I am a</span>
-        <button type="button" role="tab" aria-selected="true" aria-controls="aq3-copy" data-p="0">Payment company</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="1">Online merchant</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="2">High-risk business</button>
+        <span class="aq3-iam">I am a</span><span class="aq3-ind" aria-hidden="true"><i></i></span>
+        <button type="button" role="tab" aria-selected="true" aria-controls="aq3-copy" data-p="0"><span class="lg">Payment company</span><span class="sm">Payment co.</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="1"><span class="lg">Online merchant</span><span class="sm">Merchant</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="2"><span class="lg">High-risk business</span><span class="sm">High-risk</span></button>
         <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="3">Platform</button>
       </div>
       <div id="aq3-copy" class="aq3-copy" role="tabpanel" aria-live="polite">
         <h1 class="aq3-h"><span class="aq3-l1 aq3-w">Your payment gateway.</span> <span class="aq3-l2 aq3-w">Your brand.</span></h1>
         <p class="aq3-sub aq3-w">Launch a gateway under your own name, logo and domain. Your merchants sign with you; AQ Pay runs the engine underneath.</p>
       </div>
+      <div class="aq3-mchips" aria-hidden="true"><b>Your logo</b><b>Your domain</b><b>Your pricing</b><b>Sub-partners</b><b>Merchant portal</b><b>Fee schedules</b></div>
       <div class="aq3-cta aq3-w">
         <a class="aq3-btn aq3-main" href="/apply-white-label">Apply for white-label <span aria-hidden="true">→</span></a>
         <a class="aq3-btn aq3-ghost" href="https://portal.aqpay.services/login" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>Try the live demo</a>
@@ -150,14 +151,7 @@
   </div>
 
   
-  <section id="pci" data-pci aria-label="PCI DSS compliance" style="padding:0 24px;margin:48px auto 8px;max-width:1240px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 28px;padding:22px 28px;border-radius:24px;background:linear-gradient(120deg,rgba(110,155,255,.10),rgba(61,220,151,.08));border:1px solid rgba(61,220,151,.28);font-family:Geist,system-ui,sans-serif"><img src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="167" height="64" loading="lazy" style="display:block;flex:none;width:167px;height:64px"><div style="min-width:0;max-width:640px;line-height:1.5"><div style="color:#F4F7FC;font-weight:600;font-size:19px;letter-spacing:-.01em">PCI DSS Level 1 Service Provider</div><div style="color:#AEB9CC;font-size:14.5px">The highest level of PCI DSS validation, on version 4.0.1, confirmed by a Report on Compliance.</div></div></div></section><!-- services --><section id="service-selector" class="wrap home-services">
-<h2>What do you want to build?</h2>
-<div class="service-options">
-<a href="/white-label-gateway"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="30" height="25" rx="4"/><path d="M5 14h30"/><path class="gateway-pulse" d="M11 24h5l3-5 4 9 3-5h4"/></svg><strong>Launch a branded gateway</strong><span>Explore white-label infrastructure for your payment business.</span></a>
-<a href="/payment-orchestration"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h9l9-10h9M15 20l9 10h9"/><circle cx="6" cy="20" r="3"/><circle cx="34" cy="10" r="3"/><circle cx="34" cy="30" r="3"/><circle class="route-dot" cx="6" cy="20" r="2"/></svg><strong>Connect multiple processors</strong><span>Explore routing and payment orchestration.</span></a>
-<a href="/merchant-services"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="33" height="24" rx="4"/><path d="M3 15h33M9 25h6"/><path class="paid-check" d="m21 24 4 4 6-8"/></svg><strong>Accept merchant payments</strong><span>Explore merchant services for your business.</span></a>
-</div></section><!-- end services -->
-  <!-- BRAND CONFIGURATOR -->
+  <section id="pci" data-pci aria-label="PCI DSS compliance" style="padding:0 24px;margin:48px auto 8px;max-width:1240px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 28px;padding:22px 28px;border-radius:24px;background:linear-gradient(120deg,rgba(110,155,255,.10),rgba(61,220,151,.08));border:1px solid rgba(61,220,151,.28);font-family:Geist,system-ui,sans-serif"><img src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="167" height="64" loading="lazy" style="display:block;flex:none;width:167px;height:64px"><div style="min-width:0;max-width:640px;line-height:1.5"><div style="color:#F4F7FC;font-weight:600;font-size:19px;letter-spacing:-.01em">PCI DSS Level 1 Service Provider</div><div style="color:#AEB9CC;font-size:14.5px">The highest level of PCI DSS validation, on version 4.0.1, confirmed by a Report on Compliance.</div></div></div></section>  <!-- BRAND CONFIGURATOR -->
   <section id="brand" class="wrap xb" aria-labelledby="xb-h">
     <div class="xb-in rv">
       <div class="xb-l">
@@ -200,6 +194,13 @@
       </div>
     </div>
   </section>
+<!-- services --><section id="service-selector" class="wrap home-services">
+<h2>What do you want to build?</h2>
+<div class="service-options">
+<a href="/white-label-gateway"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="30" height="25" rx="4"/><path d="M5 14h30"/><path class="gateway-pulse" d="M11 24h5l3-5 4 9 3-5h4"/></svg><strong>Launch a branded gateway</strong><span>Explore white-label infrastructure for your payment business.</span></a>
+<a href="/payment-orchestration"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h9l9-10h9M15 20l9 10h9"/><circle cx="6" cy="20" r="3"/><circle cx="34" cy="10" r="3"/><circle cx="34" cy="30" r="3"/><circle class="route-dot" cx="6" cy="20" r="2"/></svg><strong>Connect multiple processors</strong><span>Explore routing and payment orchestration.</span></a>
+<a href="/merchant-services"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="33" height="24" rx="4"/><path d="M3 15h33M9 25h6"/><path class="paid-check" d="m21 24 4 4 6-8"/></svg><strong>Accept merchant payments</strong><span>Explore merchant services for your business.</span></a>
+</div></section><!-- end services -->
 <section data-dc-tpl="249" id="live-demo" class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 20px;">
     <div data-dc-tpl="250" class="dband rv">
       <span data-dc-tpl="251" class="dband-glow" aria-hidden="true"></span>
@@ -553,7 +554,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css?v=x5">
+<link rel="stylesheet" href="home.css?v=x6">
 </helmet>
 <dc-import name="SiteNav" current="" page="/" hint-size="100%,72px"></dc-import>
 <main class="aqh">
@@ -589,16 +590,17 @@
     <div class="aq3-in">
       <p class="aq3-eye mono aq3-w">White-label payment gateway<span class="aq3-x"> · Merchant accounts</span></p>
       <div class="aq3-tabs aq3-w" role="tablist" aria-label="Who are you?">
-        <span class="aq3-iam">I am a</span>
-        <button type="button" role="tab" aria-selected="true" aria-controls="aq3-copy" data-p="0">Payment company</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="1">Online merchant</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="2">High-risk business</button>
+        <span class="aq3-iam">I am a</span><span class="aq3-ind" aria-hidden="true"><i></i></span>
+        <button type="button" role="tab" aria-selected="true" aria-controls="aq3-copy" data-p="0"><span class="lg">Payment company</span><span class="sm">Payment co.</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="1"><span class="lg">Online merchant</span><span class="sm">Merchant</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="2"><span class="lg">High-risk business</span><span class="sm">High-risk</span></button>
         <button type="button" role="tab" aria-selected="false" aria-controls="aq3-copy" tabindex="-1" data-p="3">Platform</button>
       </div>
       <div id="aq3-copy" class="aq3-copy" role="tabpanel" aria-live="polite">
         <h1 class="aq3-h"><span class="aq3-l1 aq3-w">Your payment gateway.</span> <span class="aq3-l2 aq3-w">Your brand.</span></h1>
         <p class="aq3-sub aq3-w">Launch a gateway under your own name, logo and domain. Your merchants sign with you; AQ Pay runs the engine underneath.</p>
       </div>
+      <div class="aq3-mchips" aria-hidden="true"><b>Your logo</b><b>Your domain</b><b>Your pricing</b><b>Sub-partners</b><b>Merchant portal</b><b>Fee schedules</b></div>
       <div class="aq3-cta aq3-w">
         <a class="aq3-btn aq3-main" href="/apply-white-label">Apply for white-label <span aria-hidden="true">→</span></a>
         <a class="aq3-btn aq3-ghost" href="https://portal.aqpay.services/login" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg>Try the live demo</a>
@@ -639,14 +641,7 @@
   </div>
 
   <!-- LIVE DEMO -->
-  <section id="pci" data-pci aria-label="PCI DSS compliance" style="padding:0 24px;margin:48px auto 8px;max-width:1240px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 28px;padding:22px 28px;border-radius:24px;background:linear-gradient(120deg,rgba(110,155,255,.10),rgba(61,220,151,.08));border:1px solid rgba(61,220,151,.28);font-family:Geist,system-ui,sans-serif"><img src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="167" height="64" loading="lazy" style="display:block;flex:none;width:167px;height:64px"><div style="min-width:0;max-width:640px;line-height:1.5"><div style="color:#F4F7FC;font-weight:600;font-size:19px;letter-spacing:-.01em">PCI DSS Level 1 Service Provider</div><div style="color:#AEB9CC;font-size:14.5px">The highest level of PCI DSS validation, on version 4.0.1, confirmed by a Report on Compliance.</div></div></div></section><!-- services --><section id="service-selector" class="wrap home-services">
-<h2>What do you want to build?</h2>
-<div class="service-options">
-<a href="/white-label-gateway"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="30" height="25" rx="4"/><path d="M5 14h30"/><path class="gateway-pulse" d="M11 24h5l3-5 4 9 3-5h4"/></svg><strong>Launch a branded gateway</strong><span>Explore white-label infrastructure for your payment business.</span></a>
-<a href="/payment-orchestration"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h9l9-10h9M15 20l9 10h9"/><circle cx="6" cy="20" r="3"/><circle cx="34" cy="10" r="3"/><circle cx="34" cy="30" r="3"/><circle class="route-dot" cx="6" cy="20" r="2"/></svg><strong>Connect multiple processors</strong><span>Explore routing and payment orchestration.</span></a>
-<a href="/merchant-services"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="33" height="24" rx="4"/><path d="M3 15h33M9 25h6"/><path class="paid-check" d="m21 24 4 4 6-8"/></svg><strong>Accept merchant payments</strong><span>Explore merchant services for your business.</span></a>
-</div></section><!-- end services -->
-  <!-- BRAND CONFIGURATOR -->
+  <section id="pci" data-pci aria-label="PCI DSS compliance" style="padding:0 24px;margin:48px auto 8px;max-width:1240px;box-sizing:border-box"><div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px 28px;padding:22px 28px;border-radius:24px;background:linear-gradient(120deg,rgba(110,155,255,.10),rgba(61,220,151,.08));border:1px solid rgba(61,220,151,.28);font-family:Geist,system-ui,sans-serif"><img src="/pci-dss-compliant-light.png" alt="PCI DSS Compliant" width="167" height="64" loading="lazy" style="display:block;flex:none;width:167px;height:64px"><div style="min-width:0;max-width:640px;line-height:1.5"><div style="color:#F4F7FC;font-weight:600;font-size:19px;letter-spacing:-.01em">PCI DSS Level 1 Service Provider</div><div style="color:#AEB9CC;font-size:14.5px">The highest level of PCI DSS validation, on version 4.0.1, confirmed by a Report on Compliance.</div></div></div></section>  <!-- BRAND CONFIGURATOR -->
   <section id="brand" class="wrap xb" aria-labelledby="xb-h">
     <div class="xb-in rv">
       <div class="xb-l">
@@ -689,6 +684,13 @@
       </div>
     </div>
   </section>
+<!-- services --><section id="service-selector" class="wrap home-services">
+<h2>What do you want to build?</h2>
+<div class="service-options">
+<a href="/white-label-gateway"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="30" height="25" rx="4"/><path d="M5 14h30"/><path class="gateway-pulse" d="M11 24h5l3-5 4 9 3-5h4"/></svg><strong>Launch a branded gateway</strong><span>Explore white-label infrastructure for your payment business.</span></a>
+<a href="/payment-orchestration"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20h9l9-10h9M15 20l9 10h9"/><circle cx="6" cy="20" r="3"/><circle cx="34" cy="10" r="3"/><circle cx="34" cy="30" r="3"/><circle class="route-dot" cx="6" cy="20" r="2"/></svg><strong>Connect multiple processors</strong><span>Explore routing and payment orchestration.</span></a>
+<a href="/merchant-services"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="33" height="24" rx="4"/><path d="M3 15h33M9 25h6"/><path class="paid-check" d="m21 24 4 4 6-8"/></svg><strong>Accept merchant payments</strong><span>Explore merchant services for your business.</span></a>
+</div></section><!-- end services -->
 <section id="live-demo" class="wrap" style="position: relative; padding-top: 120px; padding-bottom: 20px">
     <div class="dband rv">
       <span class="dband-glow" aria-hidden="true"></span>
@@ -985,7 +987,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  componentDidMount() { import('./home.js?v=x5').then(m => { this.dispose = m.init(); }).catch(e => console.warn('home.js?v=x5', e)); }
+  componentDidMount() { import('./home.js?v=x6').then(m => { this.dispose = m.init(); }).catch(e => console.warn('home.js?v=x6', e)); }
   componentWillUnmount() { if (this.dispose) this.dispose(); }
   renderVals() { return {}; }
 }

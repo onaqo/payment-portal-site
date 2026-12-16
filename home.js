@@ -89,38 +89,93 @@ function initHero3(root) {
   const hero = root.querySelector('.aq3');
   if (!hero) return () => {};
   const ac = new AbortController();
-  const on = (t, n, f, o) => t.addEventListener(n, f, Object.assign({ signal: ac.signal }, o));
+  const on = (t, n, f, o) => t && t.addEventListener(n, f, Object.assign({ signal: ac.signal }, o));
   const tabs = [...hero.querySelectorAll('[role="tab"]')];
+  const list = hero.querySelector('[role="tablist"]'), ind = hero.querySelector('.aq3-ind');
   const copy = hero.querySelector('.aq3-copy');
   const l1 = hero.querySelector('.aq3-l1'), l2 = hero.querySelector('.aq3-l2'), sub = hero.querySelector('.aq3-sub');
   const main = hero.querySelector('.aq3-main');
   const chips = [...hero.querySelectorAll('.aq3-chip b')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const pick = (i, focus) => {
-    const p = AQ3[i]; if (!p || String(i) === hero.dataset.ps) return;
+  const mchips = hero.querySelector('.aq3-mchips');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer:fine)').matches;
+  const DUR = 5500;
+  const placeInd = () => {
+    const t = tabs[+hero.dataset.ps || 0]; if (!t || !ind) return;
+    ind.style.setProperty('--ix', t.offsetLeft + 'px'); ind.style.setProperty('--iw', t.offsetWidth + 'px');
+    if (list.scrollWidth > list.clientWidth + 2) list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  const restartProg = () => { if (!ind) return; const i = ind.querySelector('i'); i.style.animation = 'none'; void i.offsetWidth; i.style.animation = ''; };
+  const pick = (i, opts) => {
+    opts = opts || {};
+    const p = AQ3[i], prev = +hero.dataset.ps; if (!p || i === prev) return;
     hero.dataset.ps = i; hero.dataset.th = p.th;
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); t.tabIndex = k === i ? 0 : -1; });
-    if (focus) tabs[i].focus();
+    if (opts.focus) tabs[i].focus();
+    placeInd(); restartProg();
     l1.textContent = p.l1; l2.textContent = p.l2; sub.textContent = p.sub;
     main.firstChild.textContent = p.cta + ' '; main.setAttribute('href', p.href);
-    chips.forEach((c, k) => { c.textContent = p.chips[k]; c.classList.remove('swap'); });
-    copy.classList.remove('swap'); void copy.offsetWidth; copy.classList.add('swap');
-    chips.forEach(c => c.classList.add('swap'));
+    chips.forEach((c, k) => { c.textContent = p.chips[k]; c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap'); });
+    if (mchips) mchips.innerHTML = p.chips.map(c => '<b>' + c + '</b>').join('');
+    copy.classList.remove('swap', 'back'); void copy.offsetWidth; copy.classList.add('swap'); if (opts.back) copy.classList.add('back');
   };
-  tabs.forEach((t, i) => on(t, 'click', () => pick(i)));
-  on(hero.querySelector('[role="tablist"]'), 'keydown', e => {
+  // auto-cycle until the visitor chooses
+  let auto = !reduce, timer = 0, vis = true, hold = false, left = DUR, started = 0;
+  const stopAuto = () => { auto = false; clearTimeout(timer); hero.classList.remove('auto', 'paused'); };
+  const schedule = () => {
+    clearTimeout(timer); if (!auto) return;
+    const paused = !vis || hold || document.hidden;
+    hero.classList.toggle('paused', paused);
+    if (paused) return;
+    started = Date.now();
+    timer = setTimeout(() => { left = DUR; pick(((+hero.dataset.ps) + 1) % tabs.length); schedule(); }, left);
+  };
+  const pause = () => { if (!auto || hold) return; left = Math.max(400, left - (Date.now() - started)); hold = true; schedule(); };
+  const resume = () => { if (!auto || !hold) return; hold = false; schedule(); };
+  if (auto) { hero.classList.add('auto'); hero.style.setProperty('--dur', DUR / 1000 + 's'); }
+  tabs.forEach((t, i) => on(t, 'click', () => { stopAuto(); pick(i); }));
+  on(list, 'keydown', e => {
     const cur = +hero.dataset.ps, n = tabs.length;
     const k = { ArrowRight: cur + 1, ArrowDown: cur + 1, ArrowLeft: cur - 1, ArrowUp: cur - 1, Home: 0, End: n - 1 }[e.key];
     if (k === undefined) return;
-    e.preventDefault(); pick((k + n) % n, true);
+    e.preventDefault(); stopAuto(); pick((k + n) % n, { focus: true, back: k < cur });
   });
-  if (matchMedia('(pointer:fine)').matches && !reduce.matches) {
-    let raf = 0, mx = .5, my = .45;
-    const apply = () => { raf = 0; hero.style.setProperty('--mx', mx.toFixed(3)); hero.style.setProperty('--my', my.toFixed(3)); };
+  on(list, 'pointerenter', e => { if (e.pointerType === 'mouse') pause(); });
+  on(list, 'pointerleave', e => { if (e.pointerType === 'mouse') resume(); });
+  on(list, 'focusin', pause); on(list, 'focusout', resume);
+  on(document, 'visibilitychange', () => { if (!document.hidden) left = Math.max(400, left); schedule(); });
+  const io = new IntersectionObserver(es => es.forEach(e => { const was = vis; vis = e.isIntersecting; if (was !== vis) { if (!vis) left = Math.max(400, left - (Date.now() - started)); schedule(); } }), { threshold: .3 });
+  io.observe(hero);
+  // swipe between personas on touch
+  let sx = 0, sy = 0;
+  on(copy, 'touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  on(copy, 'touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const n = tabs.length, cur = +hero.dataset.ps; stopAuto();
+    pick(dx < 0 ? (cur + 1) % n : (cur - 1 + n) % n, { back: dx > 0 });
+  }, { passive: true });
+  placeInd();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeInd);
+  if (window.ResizeObserver) { const ro = new ResizeObserver(placeInd); ro.observe(list); ac.signal.addEventListener('abort', () => ro.disconnect()); }
+  schedule();
+  // motion: pointer on desktop, slow drift on touch screens
+  let raf = 0, mx = .5, my = .45;
+  const apply = () => { raf = 0; hero.style.setProperty('--mx', mx.toFixed(3)); hero.style.setProperty('--my', my.toFixed(3)); };
+  if (!reduce && fine) {
     on(hero, 'pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width; my = (e.clientY - r.top) / r.height; hero.classList.add('hov'); if (!raf) raf = requestAnimationFrame(apply); });
     on(hero, 'pointerleave', () => { mx = .5; my = .45; hero.classList.remove('hov'); if (!raf) raf = requestAnimationFrame(apply); });
+  } else if (!reduce) {
+    let t0 = performance.now(), loop = 0;
+    const tick = now => { loop = 0; if (!vis || document.hidden) return; const t = (now - t0) / 1000; mx = .5 + Math.sin(t * .5) * .32; my = .42 + Math.sin(t * .37 + 1) * .2; apply(); loop = requestAnimationFrame(tick); };
+    const kick = () => { if (!loop && vis && !document.hidden) loop = requestAnimationFrame(tick); };
+    const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) kick(); }), { threshold: 0 });
+    io2.observe(hero); on(document, 'visibilitychange', kick);
+    on(hero, 'touchmove', e => { const r = hero.getBoundingClientRect(); t0 = performance.now() - Math.asin(Math.max(-1, Math.min(1, ((e.touches[0].clientX - r.left) / r.width - .5) / .32))) / .5 * 1000; }, { passive: true });
+    hero.classList.add('hov');
+    ac.signal.addEventListener('abort', () => { cancelAnimationFrame(loop); io2.disconnect(); });
   }
-  return () => ac.abort();
+  return () => { ac.abort(); clearTimeout(timer); io.disconnect(); };
 }
 
 const XJ = [
